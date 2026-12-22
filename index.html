@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ระบบข้อมูลผู้บริจาค - สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ.</title>
+  <title>ข้อมูลผู้บริจาค - สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,10 +50,10 @@
       <div class="flex items-center gap-3 truncate">
         <span>คณะวิศวกรรมศาสตร์ มจพ.</span>
         <span class="hidden sm:inline text-red-200/70">|</span>
-        <span class="hidden sm:inline text-red-100">pr@eng.kmutnb.ac.th</span>
+        <span class="hidden sm:inline text-red-100">สศวพ.</span>
       </div>
       <div class="text-[#FBF6E9] font-medium">
-        ระบบข้อมูลผู้บริจาค (Alumni Donor Portal)
+        Alumni Engineering KMUTNB
       </div>
     </div>
   </div>
@@ -68,24 +68,12 @@
         class="flex items-center gap-3 text-left group focus:outline-none min-w-0"
       >
         <div class="w-12 h-12 rounded-xl bg-[#FBF6E9] border border-[#e3d2b0] p-1 flex items-center justify-center shrink-0 group-hover:border-[#8B1E24]/60 transition">
-          <svg class="w-full h-full text-[#8B1E24]" viewBox="0 0 120 120" fill="none" aria-label="ตราสัญลักษณ์สมาคมศิษย์เก่าวิศวกรรมศาสตร์ มจพ.">
-            <path d="M60 8 L63 22 L57 22 Z" fill="currentColor" />
-            <path d="M40 14 L49 27 L43 30 Z" fill="currentColor" />
-            <path d="M80 14 L77 30 L71 27 Z" fill="currentColor" />
-            <path d="M24 28 L39 36 L35 41 Z" fill="currentColor" />
-            <path d="M96 28 L85 41 L81 36 Z" fill="currentColor" />
-            <path d="M16 46 L34 48 L32 54 Z" fill="currentColor" />
-            <path d="M104 46 L88 54 L86 48 Z" fill="currentColor" />
-            <circle cx="60" cy="28" r="4" fill="#6B1419" />
-            <path d="M55 36 L65 36 L72 64 L48 64 Z" fill="currentColor" />
-            <rect x="44" y="66" width="32" height="6" rx="1" fill="currentColor" />
-            <path d="M38 75 L82 75 L88 94 L32 94 Z" fill="currentColor" />
-            <path d="M50 94 L50 81 Q60 76 70 81 L70 94 Z" fill="#ffffff" />
-            <text x="60" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#6B1419">๕</text>
-            <path d="M12 84 Q60 112 108 84 L102 102 Q60 118 18 102 Z" fill="#C59B27" />
-            <rect x="42" y="104" width="36" height="13" rx="2" fill="#8B1E24" />
-            <text x="60" y="114" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">มจพ</text>
-          </svg>
+          <img
+            src="https://cdn.phototourl.com/anon/2026-12-22-3003e136-0f5e-4819-af4e-759498ac457f.jpg"
+            alt="ตราสัญลักษณ์สมาคมศิษย์เก่าวิศวกรรมศาสตร์ มจพ."
+            class="w-full h-full object-contain rounded-lg"
+            onerror="this.onerror=null;this.src='https://placehold.co/96x96/FBF6E9/8B1E24?text=%E0%B8%A1%E0%B8%88%E0%B8%9E';"
+          />
         </div>
         <div class="min-w-0">
           <div class="font-display text-sm sm:text-base font-bold text-[#8B1E24] truncate">
@@ -187,7 +175,7 @@
         <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mt-3">
           <div id="amountBarFill" class="h-full bg-gradient-to-r from-[#8B1E24] to-[#C59B27] rounded-full transition-all duration-300" style="width: 0%;"></div>
         </div>
-        <div id="amountBarLabel" class="text-xs text-slate-500 mt-1.5">อ้างอิงเทียบฐาน 500,000 บาท (0%)</div>
+        <div id="amountBarLabel" class="text-xs text-slate-500 mt-1.5">ยอดบริจาค (0%)</div>
       </div>
 
       <div class="card-elevated rounded-2xl p-5 sm:p-6">
@@ -195,7 +183,7 @@
           <div class="text-sm font-medium text-slate-600">จำนวนผู้บริจาค</div>
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FBF6E9] text-[#8B1E24] border border-[#e3d2b0]">DONORS</span>
         </div>
-        <div id="donorCountText" class="font-display tabular-nums text-2xl sm:text-3xl font-bold text-slate-900 mt-2">0 ราย</div>
+        <div id="donorCountText" class="font-display tabular-nums text-2xl sm:text-3xl font-bold text-slate-900 mt-2">0 ท่าน</div>
         <div class="text-xs text-slate-500 mt-1.5">รวมศิษย์เก่า องค์กร/บริษัท และบุคคลทั่วไป</div>
       </div>
     </section>
@@ -206,7 +194,7 @@
         <div>
           <h2 class="text-xl font-bold text-[#8B1E24]">รายชื่อผู้บริจาค</h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            ข้อมูลบันทึกลงในเบราว์เซอร์ (localStorage) สามารถค้นหาและกรองรายชื่อได้
+            ข้อมูลบันทึกลงในเบราว์เซอร์ สามารถค้นหาและกรองรายชื่อได้
           </p>
         </div>
 
@@ -276,7 +264,7 @@
   <!-- ส่วนท้าย (Footer) -->
   <footer class="border-t border-[#e7d9da] bg-white mt-6">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <div>สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ. — ระบบข้อมูลผู้บริจาค</div>
+      <div>สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ. — ข้อมูลผู้บริจาค</div>
       <div>การเพิ่ม/แก้ไข/ลบรายชื่อ นำเข้าแบบกลุ่ม ส่งออก CSV และแก้ไขรายละเอียดโครงการอยู่ภายใต้โหมดนักพัฒนา</div>
     </div>
   </footer>
@@ -292,12 +280,12 @@
     <div class="p-4 border-b border-[#6B1419] flex items-center justify-between gap-3 bg-[#8B1E24] text-white">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-lg bg-[#FBF6E9] p-1 flex items-center justify-center shrink-0">
-          <svg class="w-full h-full text-[#8B1E24]" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <path d="M60 8 L63 22 L57 22 Z" fill="currentColor" />
-            <path d="M55 36 L65 36 L72 64 L48 64 Z" fill="currentColor" />
-            <path d="M38 75 L82 75 L88 94 L32 94 Z" fill="currentColor" />
-            <rect x="42" y="104" width="36" height="13" rx="2" fill="#6B1419" />
-          </svg>
+          <img
+            src="https://cdn.phototourl.com/anon/2026-12-22-3003e136-0f5e-4819-af4e-759498ac457f.jpg"
+            alt="ตราสัญลักษณ์สมาคมศิษย์เก่าวิศวกรรมศาสตร์ มจพ."
+            class="w-full h-full object-contain rounded-md"
+            onerror="this.onerror=null;this.src='https://placehold.co/72x72/FBF6E9/8B1E24?text=%E0%B8%A1%E0%B8%88%E0%B8%9E';"
+          />
         </div>
         <div class="font-bold text-sm truncate">เมนูสมาคมศิษย์เก่า</div>
       </div>
@@ -324,7 +312,7 @@
         id="drawerDevBtn"
         class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#8B1E24] bg-[#FBF6E9] hover:bg-[#f5ebd2] border border-[#e3d2b0] transition"
       >
-        นักพัฒนา (เข้ารหัส)
+        นักพัฒนา 
       </button>
       <button
         type="button"
@@ -336,7 +324,7 @@
     </div>
 
     <div class="p-4 border-t border-slate-100 text-xs text-slate-400">
-      รหัสเริ่มต้นนักพัฒนา: <span class="font-mono text-slate-600">KNE001</span>
+      เข้าด้วยรหัส: <span class="font-mono text-slate-600">นักพัฒนา</span>
     </div>
   </aside>
 
@@ -346,12 +334,12 @@
       <div class="px-6 py-4 border-b border-[#6B1419] flex items-center justify-between bg-[#8B1E24] text-white">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-[#FBF6E9] p-1 flex items-center justify-center shrink-0">
-            <svg class="w-full h-full text-[#8B1E24]" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-              <path d="M60 8 L63 22 L57 22 Z" fill="currentColor" />
-              <path d="M55 36 L65 36 L72 64 L48 64 Z" fill="currentColor" />
-              <path d="M38 75 L82 75 L88 94 L32 94 Z" fill="currentColor" />
-              <rect x="42" y="104" width="36" height="13" rx="2" fill="#6B1419" />
-            </svg>
+            <img
+              src="https://cdn.phototourl.com/anon/2026-12-22-3003e136-0f5e-4819-af4e-759498ac457f.jpg"
+              alt="ตราสัญลักษณ์สมาคมศิษย์เก่าวิศวกรรมศาสตร์ มจพ."
+              class="w-full h-full object-contain rounded-md"
+              onerror="this.onerror=null;this.src='https://placehold.co/72x72/FBF6E9/8B1E24?text=%E0%B8%A1%E0%B8%88%E0%B8%9E';"
+            />
           </div>
           <h3 class="text-lg font-bold">เกี่ยวกับเรา</h3>
         </div>
@@ -389,12 +377,12 @@
             type="password"
             id="devPasscodeInput"
             autocomplete="current-password"
-            placeholder="กรอกรหัสผ่าน เช่น KNE001"
+            placeholder="password"
             class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24]"
             required
           />
           <p class="text-xs text-slate-500 mt-1.5">
-            รหัสผ่านเริ่มต้น: <span class="font-mono font-semibold text-slate-700">KNE001</span>
+            รหัสผ่านโดย: <span class="font-mono font-semibold text-slate-700">ผู้ดูแลระบบ</span>
           </p>
         </div>
 
