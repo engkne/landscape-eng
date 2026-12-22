@@ -115,13 +115,6 @@
         </button>
         <button
           type="button"
-          id="navDevBtn"
-          class="hidden sm:inline-flex px-3 py-2 rounded-xl text-sm font-semibold text-[#8B1E24] bg-[#FBF6E9] border border-[#e3d2b0] hover:bg-[#f5ebd2] transition"
-        >
-          นักพัฒนา
-        </button>
-        <button
-          type="button"
           id="openDrawerBtn"
           aria-label="เปิดเมนูเพิ่มเติม"
           class="p-2.5 rounded-xl border border-[#e7d9da] bg-white text-[#8B1E24] hover:border-[#8B1E24] hover:bg-[#FEF2F2] transition"
@@ -270,7 +263,6 @@
               <th class="py-3.5 px-4 w-16">ลำดับ</th>
               <th class="py-3.5 px-4">ชื่อผู้บริจาค</th>
               <th class="py-3.5 px-4 w-36">ประเภท</th>
-              <th class="py-3.5 px-4 w-32">วันที่</th>
               <th class="py-3.5 px-4">หมายเหตุ</th>
               <th class="py-3.5 px-4 text-right w-40">ยอดบริจาค (บาท)</th>
             </tr>
@@ -516,7 +508,6 @@
                 <tr class="bg-[#FDF2F2] border-b border-[#e7d9da] text-xs font-semibold text-[#8B1E24]">
                   <th class="py-2.5 px-3">ชื่อผู้บริจาค</th>
                   <th class="py-2.5 px-3 w-32">ประเภท</th>
-                  <th class="py-2.5 px-3 w-28">วันที่</th>
                   <th class="py-2.5 px-3 text-right w-28">ยอด (บาท)</th>
                   <th class="py-2.5 px-3 text-right w-32">จัดการ</th>
                 </tr>
@@ -533,7 +524,7 @@
               <div>
                 <h4 class="text-sm font-bold text-[#8B1E24]">นำเข้ารายชื่อผู้บริจาคแบบกลุ่ม (CSV / TSV / คั่นด้วย |)</h4>
                 <p class="text-xs text-slate-600">
-                  รูปแบบคอลัมน์: <span class="font-mono">ชื่อผู้บริจาค, ประเภท, ยอดบริจาค, วันที่ (YYYY-MM-DD), หมายเหตุ</span>
+                  รูปแบบคอลัมน์: <span class="font-mono">ชื่อผู้บริจาค, ประเภท, ยอดบริจาค, หมายเหตุ</span>
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
@@ -553,7 +544,7 @@
             <textarea
               id="bulkInputTextarea"
               rows="6"
-              placeholder="วางข้อมูลทีละบรรทัด เช่น&#10;นายสมชาย วิศวกรรม, ศิษย์เก่า, 5000, 2026-12-20, รุ่น วศ. 2540&#10;บริษัท เทคโซลูชัน จำกัด, องค์กร/บริษัท, 25000, 2026-12-21, สนับสนุนโครงการ"
+              placeholder="วางข้อมูลทีละบรรทัด เช่น&#10;นายสมชาย วิศวกรรม, ศิษย์เก่า, 5000, รุ่น วศ. 2540&#10;บริษัท เทคโซลูชัน จำกัด, องค์กร/บริษัท, 25000, สนับสนุนโครงการ"
               class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24]"
             ></textarea>
 
@@ -573,21 +564,20 @@
           </div>
 
           <div class="table-wrap rounded-xl border border-[#e7d9da]">
-            <table class="w-full text-left border-collapse min-w-[640px]">
+            <table class="w-full text-left border-collapse min-w-[600px]">
               <thead>
                 <tr class="bg-[#FDF2F2] border-b border-[#e7d9da] text-xs font-semibold text-[#8B1E24]">
                   <th class="py-2.5 px-3 w-14">แถว</th>
                   <th class="py-2.5 px-3 w-24">สถานะ</th>
                   <th class="py-2.5 px-3">ชื่อผู้บริจาค</th>
                   <th class="py-2.5 px-3 w-32">ประเภท</th>
-                  <th class="py-2.5 px-3 w-28">วันที่</th>
                   <th class="py-2.5 px-3 text-right w-28">ยอด (บาท)</th>
                   <th class="py-2.5 px-3">หมายเหตุ / คำแนะนำ</th>
                 </tr>
               </thead>
               <tbody id="bulkPreviewTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
                 <tr>
-                  <td colspan="7" class="py-6 text-center text-slate-500">วางข้อมูลหรืออัปโหลดไฟล์เพื่อดูตัวอย่างก่อนนำเข้า</td>
+                  <td colspan="6" class="py-6 text-center text-slate-500">วางข้อมูลหรืออัปโหลดไฟล์เพื่อดูตัวอย่างก่อนนำเข้า</td>
                 </tr>
               </tbody>
             </table>
@@ -865,20 +855,20 @@
         var badge = document.getElementById('devStatusBadge');
         var quickBtn = document.getElementById('quickOpenDevConsoleBtn');
         var logoutBtn = document.getElementById('drawerLogoutDevBtn');
-        var navDevBtn = document.getElementById('navDevBtn');
+        var drawerDevBtn = document.getElementById('drawerDevBtn');
 
         if (state.isDevUnlocked) {
           badge.classList.remove('hidden');
           badge.classList.add('inline-flex');
           quickBtn.classList.remove('hidden');
           logoutBtn.classList.remove('hidden');
-          navDevBtn.textContent = 'คอนโซลนักพัฒนา';
+          if (drawerDevBtn) drawerDevBtn.textContent = 'คอนโซลนักพัฒนา';
         } else {
           badge.classList.add('hidden');
           badge.classList.remove('inline-flex');
           quickBtn.classList.add('hidden');
           logoutBtn.classList.add('hidden');
-          navDevBtn.textContent = 'นักพัฒนา';
+          if (drawerDevBtn) drawerDevBtn.textContent = 'นักพัฒนา (เข้ารหัส)';
         }
       }
 
@@ -894,7 +884,7 @@
         document.getElementById('amountBarLabel').textContent = 'อ้างอิงเทียบฐาน 500,000 บาท (' + pct + '%)';
 
         if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="py-10 px-4 text-center text-slate-500 text-sm">ไม่พบรายชื่อผู้บริจาคตามเงื่อนไขที่เลือก</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="5" class="py-10 px-4 text-center text-slate-500 text-sm">ไม่พบรายชื่อผู้บริจาคตามเงื่อนไขที่เลือก</td></tr>';
           return;
         }
 
@@ -904,7 +894,6 @@
               '<td class="py-3.5 px-4 text-slate-500 tabular-nums">' + (idx + 1) + '</td>' +
               '<td class="py-3.5 px-4 font-semibold text-slate-900">' + escapeHtml(item.name) + '</td>' +
               '<td class="py-3.5 px-4"><span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-[#FEF2F2] text-[#8B1E24] border border-[#e7d9da]">' + escapeHtml(item.category) + '</span></td>' +
-              '<td class="py-3.5 px-4 text-slate-600 whitespace-nowrap tabular-nums">' + escapeHtml(item.date || '-') + '</td>' +
               '<td class="py-3.5 px-4 text-slate-600">' + escapeHtml(item.note || '-') + '</td>' +
               '<td class="py-3.5 px-4 text-right font-bold text-[#8B1E24] whitespace-nowrap tabular-nums">' + Number(item.amount || 0).toLocaleString('th-TH') + ' บาท</td>' +
             '</tr>'
@@ -916,7 +905,7 @@
         var tbody = document.getElementById('devDonorTableBody');
         if (!tbody) return;
         if (!state.donors.length) {
-          tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-500">ยังไม่มีรายชื่อในโครงการนี้</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-500">ยังไม่มีรายชื่อในโครงการนี้</td></tr>';
           return;
         }
 
@@ -925,7 +914,6 @@
             '<tr>' +
               '<td class="py-2.5 px-3 font-medium text-slate-900">' + escapeHtml(d.name) + '</td>' +
               '<td class="py-2.5 px-3 text-slate-600">' + escapeHtml(d.category) + '</td>' +
-              '<td class="py-2.5 px-3 text-slate-600 tabular-nums">' + escapeHtml(d.date) + '</td>' +
               '<td class="py-2.5 px-3 text-right font-semibold tabular-nums">' + Number(d.amount || 0).toLocaleString('th-TH') + '</td>' +
               '<td class="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">' +
                 '<button type="button" data-edit-donor="' + escapeHtml(d.id) + '" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200">แก้ไข</button>' +
@@ -1059,6 +1047,7 @@
         var cleaned = String(text || '').replace(/^\uFEFF/, '');
         var lines = cleaned.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
         var parsed = [];
+        var today = new Date().toISOString().slice(0, 10);
 
         for (var i = 0; i < lines.length; i++) {
           var cols = splitDelimitedLine(lines[i], detectDelimiter(lines[i]));
@@ -1068,8 +1057,7 @@
           var name = cols[0] || '';
           var catInfo = normalizeCategory(cols[1] || '');
           var amount = Number(String(cols[2] || '').replace(/[,฿บาท\s]/g, ''));
-          var dateInfo = normalizeDate(cols[3] || '');
-          var note = cols.slice(4).join(' ').trim();
+          var note = cols.slice(3).join(' ').trim();
 
           var status = 'valid';
           var message = note || '-';
@@ -1079,9 +1067,9 @@
           } else if (!isFinite(amount) || amount <= 0) {
             status = 'error';
             message = 'ยอดบริจาคต้องมากกว่า 0';
-          } else if (catInfo.warning || dateInfo.warning) {
+          } else if (catInfo.warning) {
             status = 'warning';
-            message = [catInfo.warning, dateInfo.warning, note].filter(Boolean).join(' · ');
+            message = [catInfo.warning, note].filter(Boolean).join(' · ');
           }
 
           parsed.push({
@@ -1090,7 +1078,7 @@
             name: name,
             category: catInfo.category,
             amount: isFinite(amount) ? amount : 0,
-            date: dateInfo.date,
+            date: today,
             note: note,
             message: message
           });
@@ -1114,7 +1102,7 @@
         importBtn.disabled = validRows.length === 0;
 
         if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-500">วางข้อมูลหรืออัปโหลดไฟล์เพื่อดูตัวอย่างก่อนนำเข้า</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-500">วางข้อมูลหรืออัปโหลดไฟล์เพื่อดูตัวอย่างก่อนนำเข้า</td></tr>';
           return;
         }
 
@@ -1132,7 +1120,6 @@
               '<td class="py-2 px-3">' + badge + '</td>' +
               '<td class="py-2 px-3 font-medium text-slate-900">' + escapeHtml(r.name || '-') + '</td>' +
               '<td class="py-2 px-3 text-slate-700">' + escapeHtml(r.category) + '</td>' +
-              '<td class="py-2 px-3 text-slate-600 tabular-nums">' + escapeHtml(r.date) + '</td>' +
               '<td class="py-2 px-3 text-right font-semibold tabular-nums">' + Number(r.amount || 0).toLocaleString('th-TH') + '</td>' +
               '<td class="py-2 px-3 text-slate-600">' + escapeHtml(r.message) + '</td>' +
             '</tr>'
@@ -1142,10 +1129,10 @@
 
       function downloadBulkTemplate() {
         var template = [
-          'ชื่อผู้บริจาค,ประเภท,ยอดบริจาค,วันที่,หมายเหตุ',
-          'นายสมชาย วิศวกรรม,ศิษย์เก่า,5000,2026-12-20,รุ่น วศ. 2540',
-          'บริษัท เทคโซลูชัน จำกัด,องค์กร/บริษัท,25000,2026-12-21,สนับสนุนโครงการ',
-          'นางสาวกนกวรรณ มีสุข,บุคคลทั่วไป,1500,2026-12-22,สมทบทุนปรับภูมิทัศน์'
+          'ชื่อผู้บริจาค,ประเภท,ยอดบริจาค,หมายเหตุ',
+          'นายสมชาย วิศวกรรม,ศิษย์เก่า,5000,รุ่น วศ. 2540',
+          'บริษัท เทคโซลูชัน จำกัด,องค์กร/บริษัท,25000,สนับสนุนโครงการ',
+          'นางสาวกนกวรรณ มีสุข,บุคคลทั่วไป,1500,สมทบทุนปรับภูมิทัศน์'
         ].join('\n');
         var blob = new Blob(['\uFEFF' + template], { type: 'text/csv;charset=utf-8;' });
         var url = URL.createObjectURL(blob);
@@ -1189,12 +1176,12 @@
       function exportCsv() {
         var rows = getFilteredDonors();
         var proj = state.projects.landscape || DEFAULT_PROJECTS.landscape;
-        var header = ['ลำดับ', 'โครงการ', 'ชื่อผู้บริจาค', 'ประเภท', 'วันที่', 'หมายเหตุ', 'ยอดบริจาค (บาท)'];
+        var header = ['ลำดับ', 'โครงการ', 'ชื่อผู้บริจาค', 'ประเภท', 'หมายเหตุ', 'ยอดบริจาค (บาท)'];
         var lines = [header.join(',')];
 
         for (var i = 0; i < rows.length; i++) {
           var r = rows[i];
-          var vals = [i + 1, proj.title, r.name, r.category, r.date, r.note || '', Number(r.amount || 0)].map(function (v) {
+          var vals = [i + 1, proj.title, r.name, r.category, r.note || '', Number(r.amount || 0)].map(function (v) {
             return '"' + String(v).replace(/"/g, '""') + '"';
           });
           lines.push(vals.join(','));
@@ -1216,7 +1203,6 @@
         document.getElementById('brandHomeBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
         document.getElementById('navHomeBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
         document.getElementById('navAboutBtn').addEventListener('click', function () { openModal('aboutModal'); });
-        document.getElementById('navDevBtn').addEventListener('click', openDevConsole);
 
         document.getElementById('openDrawerBtn').addEventListener('click', function () { toggleDrawer(true); });
         document.getElementById('closeDrawerBtn').addEventListener('click', function () { toggleDrawer(false); });
@@ -1284,10 +1270,10 @@
         document.getElementById('bulkInputTextarea').addEventListener('input', renderBulkPreview);
         document.getElementById('insertBulkSampleBtn').addEventListener('click', function () {
           document.getElementById('bulkInputTextarea').value = [
-            'นายสมชาย วิศวกรรม, ศิษย์เก่า, 5000, 2026-12-20, รุ่น วศ. 2540',
-            'บริษัท เทคโซลูชัน จำกัด, องค์กร/บริษัท, 25000, 2026-12-21, สนับสนุนโครงการ',
-            'นางสาวกนกวรรณ มีสุข, บุคคลทั่วไป, 1500, 2026-12-22, สมทบทุนปรับภูมิทัศน์',
-            'นายวิชัย รุ่น 42, alumni, 3000, 22/12/2569, ภาควิชาไฟฟ้า'
+            'นายสมชาย วิศวกรรม, ศิษย์เก่า, 5000, รุ่น วศ. 2540',
+            'บริษัท เทคโซลูชัน จำกัด, องค์กร/บริษัท, 25000, สนับสนุนโครงการ',
+            'นางสาวกนกวรรณ มีสุข, บุคคลทั่วไป, 1500, สมทบทุนปรับภูมิทัศน์',
+            'นายวิชัย รุ่น 42, alumni, 3000, ภาควิชาไฟฟ้า'
           ].join('\n');
           renderBulkPreview();
           showToast('แทรกตัวอย่างข้อมูลแบบกลุ่มแล้ว');
