@@ -172,10 +172,6 @@
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF2F2] text-[#8B1E24] border border-[#e7d9da]">THB</span>
         </div>
         <div id="totalAmountText" class="font-display tabular-nums text-2xl sm:text-3xl font-bold text-[#8B1E24] mt-2">0 บาท</div>
-        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden mt-3">
-          <div id="amountBarFill" class="h-full bg-gradient-to-r from-[#8B1E24] to-[#C59B27] rounded-full transition-all duration-300" style="width: 0%;"></div>
-        </div>
-        <div id="amountBarLabel" class="text-xs text-slate-500 mt-1.5">ยอดบริจาค (0%)</div>
       </div>
 
       <div class="card-elevated rounded-2xl p-5 sm:p-6">
@@ -312,7 +308,7 @@
         id="drawerDevBtn"
         class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#8B1E24] bg-[#FBF6E9] hover:bg-[#f5ebd2] border border-[#e3d2b0] transition"
       >
-        นักพัฒนา 
+        นักพัฒนา
       </button>
       <button
         type="button"
@@ -633,7 +629,6 @@
       var STORAGE_PROJECTS_KEY = 'kmutnb_donor_projects_v4';
       var STORAGE_PASSCODE_KEY = 'kmutnb_dev_passcode_v2';
       var DEFAULT_PASSCODE = 'KNE001';
-      var REFERENCE_TARGET = 500000;
 
       var DEFAULT_PROJECTS = {
         landscape: {
@@ -864,12 +859,9 @@
         var rows = getFilteredDonors();
         var tbody = document.getElementById('donorTableBody');
         var totalAmount = rows.reduce(function (sum, item) { return sum + Number(item.amount || 0); }, 0);
-        var pct = Math.min(100, Math.round((totalAmount / REFERENCE_TARGET) * 100));
 
         document.getElementById('totalAmountText').textContent = formatBaht(totalAmount);
         document.getElementById('donorCountText').textContent = rows.length + ' ราย';
-        document.getElementById('amountBarFill').style.width = pct + '%';
-        document.getElementById('amountBarLabel').textContent = 'อ้างอิงเทียบฐาน 500,000 บาท (' + pct + '%)';
 
         if (!rows.length) {
           tbody.innerHTML = '<tr><td colspan="5" class="py-10 px-4 text-center text-slate-500 text-sm">ไม่พบรายชื่อผู้บริจาคตามเงื่อนไขที่เลือก</td></tr>';
@@ -1012,23 +1004,6 @@
           return { category: 'บุคคลทั่วไป', warning: '' };
         }
         return { category: 'บุคคลทั่วไป', warning: 'ไม่รู้จักประเภท "' + raw + '" ใช้ "บุคคลทั่วไป"' };
-      }
-
-      function normalizeDate(raw) {
-        var today = new Date().toISOString().slice(0, 10);
-        var v = String(raw || '').trim();
-        if (!v) return { date: today, warning: 'ไม่ระบุวันที่ ใช้วันนี้' };
-        if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return { date: v, warning: '' };
-        var m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-        if (m) {
-          var y = Number(m[3]);
-          if (y > 2400) y -= 543;
-          return {
-            date: y + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0'),
-            warning: 'แปลงวันที่เป็น YYYY-MM-DD'
-          };
-        }
-        return { date: today, warning: 'รูปแบบวันที่ไม่มาตรฐาน ใช้วันนี้' };
       }
 
       function parseBulkRows(text) {
