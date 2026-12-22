@@ -61,12 +61,7 @@
   <!-- ส่วนหัวเว็บไซต์ (Header) -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e7d9da] shadow-[0_4px_20px_-14px_rgba(139,30,36,0.22)]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <!-- โลโก้และชื่อสมาคม -->
-      <button
-        type="button"
-        id="brandHomeBtn"
-        class="flex items-center gap-3 text-left group focus:outline-none min-w-0"
-      >
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-3 text-left group focus:outline-none min-w-0">
         <div class="w-12 h-12 rounded-xl bg-[#FBF6E9] border border-[#e3d2b0] p-1 flex items-center justify-center shrink-0 group-hover:border-[#8B1E24]/60 transition">
           <img
             src="https://cdn.phototourl.com/anon/2026-12-22-3003e136-0f5e-4819-af4e-759498ac457f.jpg"
@@ -85,28 +80,14 @@
         </div>
       </button>
 
-      <!-- เมนูหลักและปุ่มลิ้นชัก -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button
-          type="button"
-          id="navHomeBtn"
-          class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-[#8B1E24] hover:bg-[#FEF2F2] transition"
-        >
+        <button type="button" id="navHomeBtn" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-[#8B1E24] hover:bg-[#FEF2F2] transition">
           หน้าหลัก
         </button>
-        <button
-          type="button"
-          id="navAboutBtn"
-          class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-[#8B1E24] hover:bg-[#FEF2F2] transition"
-        >
+        <button type="button" id="navAboutBtn" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-[#8B1E24] hover:bg-[#FEF2F2] transition">
           เกี่ยวกับเรา
         </button>
-        <button
-          type="button"
-          id="openDrawerBtn"
-          aria-label="เปิดเมนูเพิ่มเติม"
-          class="p-2.5 rounded-xl border border-[#e7d9da] bg-white text-[#8B1E24] hover:border-[#8B1E24] hover:bg-[#FEF2F2] transition"
-        >
+        <button type="button" id="openDrawerBtn" aria-label="เปิดเมนูเพิ่มเติม" class="p-2.5 rounded-xl border border-[#e7d9da] bg-white text-[#8B1E24] hover:border-[#8B1E24] hover:bg-[#FEF2F2] transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -117,20 +98,17 @@
 
   <!-- เนื้อหาหลัก -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-
-    <!-- แถบโครงการเดียว (ไม่มีปุ่ม + เพิ่มผู้บริจาค และไม่มีปุ่มส่งออก CSV บนหน้าสาธารณะ) -->
     <section class="card-elevated rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="โครงการที่เปิดรับบริจาค">
-        <button
-          type="button"
-          data-project-tab="landscape"
-          class="project-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition border bg-[#8B1E24] text-white border-[#6B1419] shadow-sm"
-        >
+        <button type="button" data-project-tab="landscape" class="project-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition border bg-[#8B1E24] text-white border-[#6B1419] shadow-sm">
           โครงการปรับภูมิทัศน์ คณะวิศวกรรมศาสตร์
         </button>
       </div>
 
-      <div class="flex items-center gap-2 self-start sm:self-auto">
+      <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+        <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+          กำลังเชื่อมต่อ Firebase...
+        </span>
         <span id="devStatusBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FBF6E9] text-[#8B1E24] border border-[#e3d2b0]">
           <span class="w-2 h-2 rounded-full bg-[#8B1E24]"></span>
           โหมดนักพัฒนาเปิดอยู่
@@ -138,18 +116,13 @@
       </div>
     </section>
 
-    <!-- ข้อมูลโครงการ (ไม่มีแถบสถานะ/รหัสโครงการ และไม่มีการ์ดเป้าหมายโครงการ) -->
     <section class="card-elevated rounded-2xl p-5 sm:p-7 space-y-4 relative overflow-hidden">
       <div class="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#8B1E24] via-[#6B1419] to-[#C59B27]"></div>
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pl-2">
         <h1 id="projectTitle" class="text-2xl sm:text-3xl font-bold text-[#8B1E24] tracking-tight">
           โครงการปรับภูมิทัศน์ คณะวิศวกรรมศาสตร์
         </h1>
-        <button
-          type="button"
-          id="quickOpenDevConsoleBtn"
-          class="hidden self-start sm:self-auto px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] shadow-sm transition"
-        >
+        <button type="button" id="quickOpenDevConsoleBtn" class="hidden self-start sm:self-auto px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] shadow-sm transition">
           จัดการข้อมูล (นักพัฒนา)
         </button>
       </div>
@@ -164,7 +137,6 @@
       </div>
     </section>
 
-    <!-- การ์ดสรุปยอด (2 คอลัมน์) -->
     <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="card-elevated rounded-2xl p-5 sm:p-6">
         <div class="flex items-center justify-between">
@@ -179,35 +151,23 @@
           <div class="text-sm font-medium text-slate-600">จำนวนผู้บริจาค</div>
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FBF6E9] text-[#8B1E24] border border-[#e3d2b0]">DONORS</span>
         </div>
-        <div id="donorCountText" class="font-display tabular-nums text-2xl sm:text-3xl font-bold text-slate-900 mt-2">0 ท่าน</div>
+        <div id="donorCountText" class="font-display tabular-nums text-2xl sm:text-3xl font-bold text-slate-900 mt-2">0 ราย</div>
         <div class="text-xs text-slate-500 mt-1.5">รวมศิษย์เก่า องค์กร/บริษัท และบุคคลทั่วไป</div>
       </div>
     </section>
 
-    <!-- รายชื่อผู้บริจาค -->
     <section class="card-elevated rounded-2xl p-5 sm:p-6 space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
           <h2 class="text-xl font-bold text-[#8B1E24]">รายชื่อผู้บริจาค</h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            ข้อมูลบันทึกลงในเบราว์เซอร์ สามารถค้นหาและกรองรายชื่อได้
+            ซิงก์ข้อมูลผ่าน Firebase Firestore ทุกเครื่องเห็นข้อมูลเดียวกัน
           </p>
         </div>
 
-        <!-- ช่องค้นหารายชื่อ -->
         <div class="flex items-center rounded-xl border border-[#d8b8ba] bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#8B1E24]/20 focus-within:border-[#8B1E24] w-full lg:w-80 transition">
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="ค้นหารายชื่อหรือหมายเหตุ..."
-            class="w-full px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none"
-          />
-          <button
-            type="button"
-            id="searchBtn"
-            aria-label="ค้นหารายชื่อ"
-            class="px-3.5 py-2.5 bg-[#FEF2F2] hover:bg-[#fee2e2] text-[#8B1E24] border-l border-[#e7d9da] transition"
-          >
+          <input type="search" id="searchInput" placeholder="ค้นหารายชื่อหรือหมายเหตุ..." class="w-full px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none" />
+          <button type="button" id="searchBtn" aria-label="ค้นหารายชื่อ" class="px-3.5 py-2.5 bg-[#FEF2F2] hover:bg-[#fee2e2] text-[#8B1E24] border-l border-[#e7d9da] transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
@@ -216,7 +176,6 @@
         </div>
       </div>
 
-      <!-- ตัวกรองประเภทและเรียงลำดับ -->
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
           <button type="button" data-category="ทั้งหมด" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition">ทั้งหมด</button>
@@ -227,10 +186,7 @@
 
         <div class="flex items-center gap-2">
           <label for="sortSelect" class="text-xs sm:text-sm text-slate-600 shrink-0">เรียงลำดับ:</label>
-          <select
-            id="sortSelect"
-            class="rounded-xl border border-[#d8b8ba] bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20"
-          >
+          <select id="sortSelect" class="rounded-xl border border-[#d8b8ba] bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20">
             <option value="amount_desc">ยอดมากไปน้อย</option>
             <option value="amount_asc">ยอดน้อยไปมาก</option>
             <option value="date_desc">วันที่ล่าสุด</option>
@@ -239,7 +195,6 @@
         </div>
       </div>
 
-      <!-- ตารางรายชื่อ (ไม่มีปุ่มแก้ไข/ลบในแถวหน้าสาธารณะ) -->
       <div class="table-wrap rounded-xl border border-[#e7d9da]">
         <table class="w-full text-left border-collapse min-w-[640px]">
           <thead>
@@ -257,22 +212,16 @@
     </section>
   </main>
 
-  <!-- ส่วนท้าย (Footer) -->
   <footer class="border-t border-[#e7d9da] bg-white mt-6">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ. — ข้อมูลผู้บริจาค</div>
-      <div>การเพิ่ม/แก้ไข/ลบรายชื่อ นำเข้าแบบกลุ่ม ส่งออก CSV และแก้ไขรายละเอียดโครงการอยู่ภายใต้โหมดนักพัฒนา</div>
+      <div>ซิงก์ข้อมูลด้วย Firebase Firestore และยืนยันสิทธิ์ผู้ดูแลด้วย Authentication</div>
     </div>
   </footer>
 
-  <!-- ฉากหลังลิ้นชัก (Drawer Backdrop) -->
+  <!-- Drawer -->
   <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-slate-900/45 opacity-0 pointer-events-none transition-opacity duration-200"></div>
-
-  <!-- ลิ้นชักด้านข้าง (Side Drawer) -->
-  <aside
-    id="sideDrawer"
-    class="fixed top-0 right-0 z-50 h-full w-80 max-w-[88vw] bg-white shadow-2xl border-l border-[#e7d9da] translate-x-full transition-transform duration-200 flex flex-col"
-  >
+  <aside id="sideDrawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[88vw] bg-white shadow-2xl border-l border-[#e7d9da] translate-x-full transition-transform duration-200 flex flex-col">
     <div class="p-4 border-b border-[#6B1419] flex items-center justify-between gap-3 bg-[#8B1E24] text-white">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-lg bg-[#FBF6E9] p-1 flex items-center justify-center shrink-0">
@@ -289,42 +238,18 @@
     </div>
 
     <div class="p-4 space-y-2 flex-1">
-      <button
-        type="button"
-        id="drawerHomeBtn"
-        class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-800 hover:bg-[#FEF2F2] hover:text-[#8B1E24] transition"
-      >
-        หน้าหลัก
-      </button>
-      <button
-        type="button"
-        id="drawerAboutBtn"
-        class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-800 hover:bg-[#FEF2F2] hover:text-[#8B1E24] transition"
-      >
-        เกี่ยวกับเรา
-      </button>
-      <button
-        type="button"
-        id="drawerDevBtn"
-        class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#8B1E24] bg-[#FBF6E9] hover:bg-[#f5ebd2] border border-[#e3d2b0] transition"
-      >
-        นักพัฒนา
-      </button>
-      <button
-        type="button"
-        id="drawerLogoutDevBtn"
-        class="hidden w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 transition"
-      >
-        ออกจากโหมดนักพัฒนา
-      </button>
+      <button type="button" id="drawerHomeBtn" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-800 hover:bg-[#FEF2F2] hover:text-[#8B1E24] transition">หน้าหลัก</button>
+      <button type="button" id="drawerAboutBtn" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-800 hover:bg-[#FEF2F2] hover:text-[#8B1E24] transition">เกี่ยวกับเรา</button>
+      <button type="button" id="drawerDevBtn" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#8B1E24] bg-[#FBF6E9] hover:bg-[#f5ebd2] border border-[#e3d2b0] transition">นักพัฒนา (ล็อกอินแอดมิน)</button>
+      <button type="button" id="drawerLogoutDevBtn" class="hidden w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 transition">ออกจากโหมดนักพัฒนา</button>
     </div>
 
     <div class="p-4 border-t border-slate-100 text-xs text-slate-400">
-      เข้าด้วยรหัส: <span class="font-mono text-slate-600">นักพัฒนา</span>
+      ฐานข้อมูล: <span class="font-mono text-slate-600">landscape-eng</span>
     </div>
   </aside>
 
-  <!-- โมดอล: เกี่ยวกับเรา -->
+  <!-- About Modal -->
   <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full border border-[#e7d9da] shadow-xl overflow-hidden">
       <div class="px-6 py-4 border-b border-[#6B1419] flex items-center justify-between bg-[#8B1E24] text-white">
@@ -342,22 +267,16 @@
         <button type="button" data-close-modal="aboutModal" class="p-1.5 rounded-lg text-red-100 hover:bg-white/10">✕</button>
       </div>
       <div class="p-6 space-y-3 text-sm text-slate-700 leading-relaxed">
-        <p>
-          <strong>สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ.</strong> ทำหน้าที่เชื่อมโยงเครือข่ายศิษย์เก่า คณาจารย์ และนักศึกษา เพื่อสนับสนุนการพัฒนาคณะวิศวกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ
-        </p>
-        <p>
-          ระบบข้อมูลผู้บริจาคนี้จัดทำขึ้นเพื่อความโปร่งใสในการติดตามโครงการระดมทุนและการบันทึกข้อมูลผู้มีอุปการคุณ
-        </p>
+        <p><strong>สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ.</strong> ทำหน้าที่เชื่อมโยงเครือข่ายศิษย์เก่า คณาจารย์ และนักศึกษา เพื่อสนับสนุนการพัฒนาคณะวิศวกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ</p>
+        <p>ระบบข้อมูลผู้บริจาคนี้จัดทำขึ้นเพื่อความโปร่งใสในการติดตามโครงการระดมทุนและการบันทึกข้อมูลผู้มีอุปการคุณ</p>
       </div>
       <div class="px-6 py-3.5 bg-[#FCF9F9] border-t border-[#e7d9da] flex justify-end">
-        <button type="button" data-close-modal="aboutModal" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419]">
-          ปิดหน้าต่าง
-        </button>
+        <button type="button" data-close-modal="aboutModal" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419]">ปิดหน้าต่าง</button>
       </div>
     </div>
   </div>
 
-  <!-- โมดอล: เข้าสู่ระบบนักพัฒนาด้วยรหัส -->
+  <!-- Dev Login Modal (Firebase Email/Password) -->
   <div id="devLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full border border-[#e7d9da] shadow-xl overflow-hidden">
       <div class="px-6 py-4 border-b border-[#e7d9da] flex items-center justify-between">
@@ -366,55 +285,37 @@
       </div>
       <form id="devLoginForm" class="p-6 space-y-4">
         <div>
-          <label for="devPasscodeInput" class="block text-sm font-medium text-slate-700 mb-1.5">
-            รหัสผ่านนักพัฒนา
-          </label>
-          <input
-            type="password"
-            id="devPasscodeInput"
-            autocomplete="current-password"
-            placeholder="password"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24]"
-            required
-          />
-          <p class="text-xs text-slate-500 mt-1.5">
-            รหัสผ่านโดย: <span class="font-mono font-semibold text-slate-700">ผู้ดูแลระบบ</span>
-          </p>
+          <label for="devEmailInput" class="block text-sm font-medium text-slate-700 mb-1.5">อีเมลผู้ดูแลระบบ</label>
+          <input type="email" id="devEmailInput" autocomplete="username" placeholder="admin@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24]" required />
+        </div>
+        <div>
+          <label for="devPasscodeInput" class="block text-sm font-medium text-slate-700 mb-1.5">รหัสผ่าน</label>
+          <input type="password" id="devPasscodeInput" autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24]" required />
+          <p class="text-xs text-slate-500 mt-1.5">ใช้บัญชีที่สร้างใน Firebase Authentication → Email/Password</p>
         </div>
 
         <p id="devLoginError" class="hidden text-xs text-red-700 font-medium bg-red-50 border border-red-200 rounded-lg px-3 py-2">
-          รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+          อีเมลหรือรหัสผ่านไม่ถูกต้อง
         </p>
 
         <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" data-close-modal="devLoginModal" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">
-            ยกเลิก
-          </button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] transition">
-            ยืนยันรหัสผ่าน
-          </button>
+          <button type="button" data-close-modal="devLoginModal" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">ยกเลิก</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] transition">เข้าสู่ระบบ</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- โมดอล: คอนโซลนักพัฒนา -->
+  <!-- Dev Console Modal -->
   <div id="devConsoleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] border border-[#e7d9da] shadow-2xl flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-[#e7d9da] flex flex-wrap items-center justify-between gap-3 bg-[#FCF9F9]">
         <div>
           <h3 class="text-lg font-bold text-[#8B1E24]">คอนโซลนักพัฒนา</h3>
-          <p class="text-xs text-slate-500">เพิ่ม/แก้ไข/ลบรายชื่อ นำเข้าแบบกลุ่ม ส่งออก CSV แก้ไขรายละเอียดโครงการ และตั้งค่ารหัสผ่าน</p>
+          <p class="text-xs text-slate-500">เพิ่ม/แก้ไข/ลบรายชื่อ นำเข้าแบบกลุ่ม ส่งออก CSV และแก้ไขรายละเอียดโครงการ (บันทึกลง Firestore ทันที)</p>
         </div>
         <div class="flex items-center gap-2">
-          <button
-            type="button"
-            id="exportCsvBtn"
-            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FBF6E9] text-[#8B1E24] hover:bg-[#f5ebd2] border border-[#e3d2b0] transition inline-flex items-center gap-1.5"
-          >
-            <svg class="w-3.5 h-3.5 text-[#8B1E24]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
-            </svg>
+          <button type="button" id="exportCsvBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FBF6E9] text-[#8B1E24] hover:bg-[#f5ebd2] border border-[#e3d2b0] transition inline-flex items-center gap-1.5">
             ส่งออก CSV
           </button>
           <button type="button" id="consoleLogoutBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100">
@@ -424,34 +325,20 @@
         </div>
       </div>
 
-      <!-- แท็บภายในคอนโซล -->
       <div class="px-5 pt-3 border-b border-slate-200 flex flex-wrap gap-2 bg-white">
-        <button type="button" data-dev-tab="donors" class="dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2">
-          เพิ่ม/แก้ไขผู้บริจาค
-        </button>
-        <button type="button" data-dev-tab="bulk" class="dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2">
-          เพิ่มรายชื่อแบบกลุ่ม
-        </button>
-        <button type="button" data-dev-tab="project" class="dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2">
-          แก้ไขรายละเอียดโครงการ
-        </button>
-        <button type="button" data-dev-tab="settings" class="dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2">
-          ตั้งค่ารหัสผ่าน
-        </button>
+        <button type="button" data-dev-tab="donors" class="dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2">เพิ่ม/แก้ไขผู้บริจาค</button>
+        <button type="button" data-dev-tab="bulk" class="dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2">เพิ่มรายชื่อแบบกลุ่ม</button>
+        <button type="button" data-dev-tab="project" class="dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2">แก้ไขรายละเอียดโครงการ</button>
       </div>
 
       <div class="p-5 overflow-y-auto flex-1 space-y-6">
-        <!-- แท็บ 1: เพิ่ม/แก้ไขผู้บริจาค -->
         <div id="devTabDonors" class="space-y-5">
           <form id="donorForm" class="rounded-xl border border-[#e7d9da] bg-[#FCF9F9] p-4 space-y-4">
             <div class="flex items-center justify-between">
               <h4 id="donorFormTitle" class="text-sm font-bold text-[#8B1E24]">เพิ่มผู้บริจาคใหม่</h4>
-              <button type="button" id="cancelEditDonorBtn" class="hidden text-xs font-semibold text-slate-600 hover:text-slate-900">
-                ยกเลิกการแก้ไข
-              </button>
+              <button type="button" id="cancelEditDonorBtn" class="hidden text-xs font-semibold text-slate-600 hover:text-slate-900">ยกเลิกการแก้ไข</button>
             </div>
             <input type="hidden" id="donorEditId" value="" />
-
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <div>
                 <label for="donorName" class="block text-xs font-medium text-slate-700 mb-1">ชื่อผู้บริจาค</label>
@@ -478,11 +365,8 @@
                 <input type="text" id="donorNote" placeholder="เช่น รุ่น วศ. 2540 หรือ สนับสนุนโครงการ" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
               </div>
             </div>
-
             <div class="flex justify-end">
-              <button type="submit" id="donorSubmitBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] transition">
-                บันทึกรายชื่อ
-              </button>
+              <button type="submit" id="donorSubmitBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] transition">บันทึกรายชื่อ</button>
             </div>
           </form>
 
@@ -501,48 +385,28 @@
           </div>
         </div>
 
-        <!-- แท็บ 2: เพิ่มรายชื่อแบบกลุ่ม -->
         <div id="devTabBulk" class="hidden space-y-4">
           <div class="rounded-xl border border-[#e7d9da] bg-[#FCF9F9] p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <h4 class="text-sm font-bold text-[#8B1E24]">นำเข้ารายชื่อผู้บริจาคแบบกลุ่ม (CSV / TSV / คั่นด้วย |)</h4>
-                <p class="text-xs text-slate-600">
-                  รูปแบบคอลัมน์: <span class="font-mono">ชื่อผู้บริจาค, ประเภท, ยอดบริจาค, หมายเหตุ</span>
-                </p>
+                <p class="text-xs text-slate-600">รูปแบบคอลัมน์: <span class="font-mono">ชื่อผู้บริจาค, ประเภท, ยอดบริจาค, หมายเหตุ</span></p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="insertBulkSampleBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#8B1E24] border border-[#e3d2b0] hover:bg-[#FBF6E9]">
-                  แทรกตัวอย่างข้อมูล
-                </button>
-                <button type="button" id="downloadBulkTemplateBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100">
-                  ดาวน์โหลดเทมเพลต CSV
-                </button>
+                <button type="button" id="insertBulkSampleBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#8B1E24] border border-[#e3d2b0] hover:bg-[#FBF6E9]">แทรกตัวอย่างข้อมูล</button>
+                <button type="button" id="downloadBulkTemplateBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100">ดาวน์โหลดเทมเพลต CSV</button>
                 <label class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] cursor-pointer">
                   อัปโหลดไฟล์ .csv / .txt
                   <input type="file" id="bulkFileInput" accept=".csv,.txt,text/csv,text/plain" class="hidden" />
                 </label>
               </div>
             </div>
-
-            <textarea
-              id="bulkInputTextarea"
-              rows="6"
-              placeholder="วางข้อมูลทีละบรรทัด เช่น&#10;นายสมชาย วิศวกรรม, ศิษย์เก่า, 5000, รุ่น วศ. 2540&#10;บริษัท เทคโซลูชัน จำกัด, องค์กร/บริษัท, 25000, สนับสนุนโครงการ"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24]"
-            ></textarea>
-
+            <textarea id="bulkInputTextarea" rows="6" placeholder="วางข้อมูลทีละบรรทัด เช่น&#10;นายสมชาย วิศวกรรม, ศิษย์เก่า, 5000, รุ่น วศ. 2540" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-mono text-slate-800"></textarea>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <div id="bulkSummaryText" class="text-xs text-slate-600 tabular-nums">
-                พร้อมตรวจสอบ: 0 แถวถูกต้อง · ยอดรวม 0 บาท
-              </div>
+              <div id="bulkSummaryText" class="text-xs text-slate-600 tabular-nums">พร้อมตรวจสอบ: 0 แถวถูกต้อง · ยอดรวม 0 บาท</div>
               <div class="flex items-center gap-2">
-                <button type="button" id="clearBulkBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100">
-                  ล้างข้อมูล
-                </button>
-                <button type="button" id="confirmBulkImportBtn" disabled class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] disabled:opacity-40 disabled:cursor-not-allowed transition">
-                  นำเข้าข้อมูลที่ถูกต้อง
-                </button>
+                <button type="button" id="clearBulkBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100">ล้างข้อมูล</button>
+                <button type="button" id="confirmBulkImportBtn" disabled class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] disabled:opacity-40 disabled:cursor-not-allowed transition">นำเข้าข้อมูลที่ถูกต้อง</button>
               </div>
             </div>
           </div>
@@ -560,15 +424,12 @@
                 </tr>
               </thead>
               <tbody id="bulkPreviewTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-                <tr>
-                  <td colspan="6" class="py-6 text-center text-slate-500">วางข้อมูลหรืออัปโหลดไฟล์เพื่อดูตัวอย่างก่อนนำเข้า</td>
-                </tr>
+                <tr><td colspan="6" class="py-6 text-center text-slate-500">วางข้อมูลหรืออัปโหลดไฟล์เพื่อดูตัวอย่างก่อนนำเข้า</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- แท็บ 3: แก้ไขรายละเอียดโครงการ -->
         <div id="devTabProject" class="hidden space-y-4">
           <form id="projectEditForm" class="space-y-4">
             <div>
@@ -580,55 +441,22 @@
               <textarea id="editProjectDesc" rows="5" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"></textarea>
             </div>
             <div class="flex justify-end">
-              <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] transition">
-                บันทึกข้อมูลโครงการ
-              </button>
+              <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] transition">บันทึกข้อมูลโครงการ</button>
             </div>
           </form>
-        </div>
-
-        <!-- แท็บ 4: ตั้งค่ารหัสผ่าน -->
-        <div id="devTabSettings" class="hidden space-y-5">
-          <form id="passcodeForm" class="rounded-xl border border-slate-200 p-4 space-y-3">
-            <h4 class="text-sm font-bold text-slate-900">เปลี่ยนรหัสผ่านนักพัฒนา</h4>
-            <div>
-              <label for="newPasscodeInput" class="block text-xs font-medium text-slate-700 mb-1">รหัสผ่านใหม่</label>
-              <input type="text" id="newPasscodeInput" required minlength="3" class="w-full max-w-sm rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="เช่น KNE001" />
-            </div>
-            <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419]">
-              บันทึกรหัสผ่านใหม่
-            </button>
-          </form>
-
-          <div class="rounded-xl border border-red-200 bg-red-50/60 p-4 space-y-2">
-            <h4 class="text-sm font-bold text-red-900">รีเซ็ตข้อมูลเริ่มต้น</h4>
-            <p class="text-xs text-red-800">คืนค่ารายชื่อผู้บริจาค ข้อมูลโครงการ และรหัสผ่านเริ่มต้น (KNE001)</p>
-            <button type="button" id="resetSampleDataBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-red-700 text-white hover:bg-red-800">
-              รีเซ็ตข้อมูลเริ่มต้น
-            </button>
-          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ข้อความแจ้งเตือน (Toast) -->
   <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-2.5 rounded-xl bg-[#8B1E24] text-white text-sm font-medium shadow-lg"></div>
 
   <script>
-    window.addEventListener('error', function (event) {
-      try {
-        console.error('Runtime error caught:', event.message || event);
-      } catch (_e) {}
-    });
-
     (function () {
       'use strict';
 
       var STORAGE_DONORS_KEY = 'kmutnb_donor_records_v4';
       var STORAGE_PROJECTS_KEY = 'kmutnb_donor_projects_v4';
-      var STORAGE_PASSCODE_KEY = 'kmutnb_dev_passcode_v2';
-      var DEFAULT_PASSCODE = 'KNE001';
 
       var DEFAULT_PROJECTS = {
         landscape: {
@@ -639,149 +467,81 @@
         }
       };
 
-      var SAMPLE_DONORS = [
-        {
-          id: 'd-1',
-          projectId: 'landscape',
-          name: 'บริษัท สยาม เอ็นจิเนียริ่ง จำกัด',
-          category: 'องค์กร/บริษัท',
-          date: '2026-12-01',
-          note: 'บริจาคในนามองค์กร',
-          amount: 50000
-        },
-        {
-          id: 'd-2',
-          projectId: 'landscape',
-          name: 'นายเกรียงไกร วิศวกร',
-          category: 'ศิษย์เก่า',
-          date: '2026-11-24',
-          note: 'สนับสนุนปรับปรุงทางเดิน',
-          amount: 5000
-        },
-        {
-          id: 'd-3',
-          projectId: 'landscape',
-          name: 'นางสาวพิมพ์ชนก รุ่น 38',
-          category: 'ศิษย์เก่า',
-          date: '2026-11-18',
-          note: 'สมทบทุนต้นไม้ร่มเงา',
-          amount: 2500
-        },
-        {
-          id: 'd-4',
-          projectId: 'landscape',
-          name: 'นายสมชาย ใจดี',
-          category: 'บุคคลทั่วไป',
-          date: '2026-11-10',
-          note: 'ร่วมสมทบทุนปรับภูมิทัศน์',
-          amount: 1000
-        }
-      ];
-
       var state = {
-        activeProject: 'landscape',
         activeCategory: 'ทั้งหมด',
         searchQuery: '',
         sortBy: 'amount_desc',
         isDevUnlocked: false,
         activeDevTab: 'donors',
         projects: JSON.parse(JSON.stringify(DEFAULT_PROJECTS)),
-        donors: SAMPLE_DONORS.slice()
+        donors: []
       };
 
       function safeGetStorage(key) {
-        try {
-          return window.localStorage.getItem(key);
-        } catch (_e) {
-          return null;
-        }
+        try { return window.localStorage.getItem(key); } catch (_e) { return null; }
       }
-
       function safeSetStorage(key, value) {
-        try {
-          window.localStorage.setItem(key, value);
-        } catch (_e) {}
+        try { window.localStorage.setItem(key, value); } catch (_e) {}
       }
-
-      function getPasscode() {
-        var saved = safeGetStorage(STORAGE_PASSCODE_KEY);
-        return saved && saved.trim() ? saved.trim() : DEFAULT_PASSCODE;
+      function saveProjectsCache() {
+        safeSetStorage(STORAGE_PROJECTS_KEY, JSON.stringify(state.projects));
       }
-
-      function loadState() {
-        var rawProjects = safeGetStorage(STORAGE_PROJECTS_KEY);
-        if (rawProjects) {
+      function saveDonorsCache() {
+        safeSetStorage(STORAGE_DONORS_KEY, JSON.stringify(state.donors));
+      }
+      function loadCache() {
+        var rawProj = safeGetStorage(STORAGE_PROJECTS_KEY);
+        if (rawProj) {
           try {
-            var parsedProj = JSON.parse(rawProjects);
-            if (parsedProj && parsedProj.landscape) {
-              state.projects = { landscape: parsedProj.landscape };
-            }
-          } catch (_e) {
-            state.projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
-          }
+            var p = JSON.parse(rawProj);
+            if (p && p.landscape) state.projects = { landscape: p.landscape };
+          } catch (_e) {}
         }
-
         var rawDonors = safeGetStorage(STORAGE_DONORS_KEY);
         if (rawDonors) {
           try {
-            var parsedDonors = JSON.parse(rawDonors);
-            if (Array.isArray(parsedDonors) && parsedDonors.length) {
-              state.donors = parsedDonors
-                .filter(function (d) { return d && d.projectId !== 'lab'; })
-                .map(function (d) { return Object.assign({}, d, { projectId: 'landscape' }); });
-            }
-          } catch (_e) {
-            state.donors = SAMPLE_DONORS.slice();
-          }
+            var d = JSON.parse(rawDonors);
+            if (Array.isArray(d)) state.donors = d;
+          } catch (_e) {}
         }
-      }
-
-      function saveProjects() {
-        safeSetStorage(STORAGE_PROJECTS_KEY, JSON.stringify(state.projects));
-      }
-
-      function saveDonors() {
-        safeSetStorage(STORAGE_DONORS_KEY, JSON.stringify(state.donors));
       }
 
       function formatBaht(value) {
         return Number(value || 0).toLocaleString('th-TH') + ' บาท';
       }
-
       function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
-
       function showToast(message) {
         var el = document.getElementById('toast');
         if (!el) return;
         el.textContent = message;
         el.classList.remove('hidden');
         window.clearTimeout(window.__toastTimer);
-        window.__toastTimer = window.setTimeout(function () {
-          el.classList.add('hidden');
-        }, 2600);
+        window.__toastTimer = window.setTimeout(function () { el.classList.add('hidden'); }, 2600);
       }
-
+      function setSyncBadge(text, mode) {
+        var el = document.getElementById('syncStatusBadge');
+        if (!el) return;
+        el.textContent = text;
+        el.className = mode === 'ok'
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200'
+          : mode === 'err'
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-50 text-red-800 border border-red-200'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200';
+      }
       function openModal(id) {
         var el = document.getElementById(id);
         if (!el) return;
         el.classList.remove('hidden');
         el.classList.add('flex');
       }
-
       function closeModal(id) {
         var el = document.getElementById(id);
         if (!el) return;
         el.classList.add('hidden');
         el.classList.remove('flex');
       }
-
       function toggleDrawer(open) {
         var backdrop = document.getElementById('drawerBackdrop');
         var drawer = document.getElementById('sideDrawer');
@@ -807,11 +567,10 @@
           }
           return true;
         });
-
         list.sort(function (a, b) {
           if (state.sortBy === 'amount_asc') return Number(a.amount) - Number(b.amount);
-          if (state.sortBy === 'date_desc') return String(b.date).localeCompare(String(a.date));
-          if (state.sortBy === 'name_asc') return String(a.name).localeCompare(String(b.name), 'th');
+          if (state.sortBy === 'date_desc') return String(b.date || '').localeCompare(String(a.date || ''));
+          if (state.sortBy === 'name_asc') return String(a.name || '').localeCompare(String(b.name || ''), 'th');
           return Number(b.amount) - Number(a.amount);
         });
         return list;
@@ -822,7 +581,6 @@
         document.getElementById('projectTitle').textContent = proj.title;
         document.getElementById('projectDescription').textContent = proj.description;
       }
-
       function renderCategoryFilters() {
         var btns = document.querySelectorAll('.cat-btn');
         for (var i = 0; i < btns.length; i++) {
@@ -833,13 +591,11 @@
             : 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition bg-white text-slate-700 border-[#e7d9da] hover:border-[#8B1E24]/50 hover:bg-[#FEF2F2]';
         }
       }
-
       function renderDevVisibility() {
         var badge = document.getElementById('devStatusBadge');
         var quickBtn = document.getElementById('quickOpenDevConsoleBtn');
         var logoutBtn = document.getElementById('drawerLogoutDevBtn');
         var drawerDevBtn = document.getElementById('drawerDevBtn');
-
         if (state.isDevUnlocked) {
           badge.classList.remove('hidden');
           badge.classList.add('inline-flex');
@@ -851,23 +607,20 @@
           badge.classList.remove('inline-flex');
           quickBtn.classList.add('hidden');
           logoutBtn.classList.add('hidden');
-          if (drawerDevBtn) drawerDevBtn.textContent = 'นักพัฒนา (เข้ารหัส)';
+          if (drawerDevBtn) drawerDevBtn.textContent = 'นักพัฒนา (ล็อกอินแอดมิน)';
         }
       }
-
       function renderDonors() {
         var rows = getFilteredDonors();
         var tbody = document.getElementById('donorTableBody');
         var totalAmount = rows.reduce(function (sum, item) { return sum + Number(item.amount || 0); }, 0);
-
         document.getElementById('totalAmountText').textContent = formatBaht(totalAmount);
         document.getElementById('donorCountText').textContent = rows.length + ' ราย';
 
         if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="5" class="py-10 px-4 text-center text-slate-500 text-sm">ไม่พบรายชื่อผู้บริจาคตามเงื่อนไขที่เลือก</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="5" class="py-10 px-4 text-center text-slate-500 text-sm">ยังไม่มีรายชื่อผู้บริจาคในระบบ</td></tr>';
           return;
         }
-
         tbody.innerHTML = rows.map(function (item, idx) {
           return (
             '<tr class="hover:bg-[#FCF9F9] transition">' +
@@ -880,15 +633,13 @@
           );
         }).join('');
       }
-
       function renderDevDonorTable() {
         var tbody = document.getElementById('devDonorTableBody');
         if (!tbody) return;
         if (!state.donors.length) {
-          tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-500">ยังไม่มีรายชื่อในโครงการนี้</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-500">ยังไม่มีรายชื่อ</td></tr>';
           return;
         }
-
         tbody.innerHTML = state.donors.map(function (d) {
           return (
             '<tr>' +
@@ -903,13 +654,11 @@
           );
         }).join('');
       }
-
       function syncProjectEditorForm() {
         var proj = state.projects.landscape || DEFAULT_PROJECTS.landscape;
         document.getElementById('editProjectTitle').value = proj.title;
         document.getElementById('editProjectDesc').value = proj.description;
       }
-
       function resetDonorForm() {
         document.getElementById('donorEditId').value = '';
         document.getElementById('donorFormTitle').textContent = 'เพิ่มผู้บริจาคใหม่';
@@ -921,7 +670,6 @@
         document.getElementById('donorAmount').value = '';
         document.getElementById('donorNote').value = '';
       }
-
       function setDevTab(tab) {
         state.activeDevTab = tab;
         var tabs = document.querySelectorAll('.dev-tab');
@@ -932,26 +680,18 @@
             ? 'dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2 border-[#8B1E24] text-[#8B1E24]'
             : 'dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800';
         }
-
         document.getElementById('devTabDonors').classList.toggle('hidden', tab !== 'donors');
         document.getElementById('devTabBulk').classList.toggle('hidden', tab !== 'bulk');
         document.getElementById('devTabProject').classList.toggle('hidden', tab !== 'project');
-        document.getElementById('devTabSettings').classList.toggle('hidden', tab !== 'settings');
-
         if (tab === 'donors') renderDevDonorTable();
         if (tab === 'bulk') renderBulkPreview();
         if (tab === 'project') syncProjectEditorForm();
       }
-
       function openDevConsole() {
         if (!state.isDevUnlocked) {
           document.getElementById('devLoginError').classList.add('hidden');
           document.getElementById('devPasscodeInput').value = '';
           openModal('devLoginModal');
-          window.setTimeout(function () {
-            var inp = document.getElementById('devPasscodeInput');
-            if (inp) inp.focus();
-          }, 50);
           return;
         }
         resetDonorForm();
@@ -960,331 +700,199 @@
         openModal('devConsoleModal');
       }
 
-      // --- Bulk Import Helpers ---
+      // Bulk helpers
       function detectDelimiter(line) {
         if (line.indexOf('\t') !== -1) return '\t';
         if (line.indexOf('|') !== -1) return '|';
         return ',';
       }
-
       function splitDelimitedLine(line, delimiter) {
-        var result = [];
-        var current = '';
-        var inQuotes = false;
+        var result = [], current = '', inQuotes = false;
         for (var i = 0; i < line.length; i++) {
           var ch = line[i];
           if (ch === '"') {
-            if (inQuotes && line[i + 1] === '"') {
-              current += '"';
-              i++;
-            } else {
-              inQuotes = !inQuotes;
-            }
+            if (inQuotes && line[i + 1] === '"') { current += '"'; i++; } else { inQuotes = !inQuotes; }
           } else if (ch === delimiter && !inQuotes) {
-            result.push(current.trim());
-            current = '';
-          } else {
-            current += ch;
-          }
+            result.push(current.trim()); current = '';
+          } else { current += ch; }
         }
         result.push(current.trim());
         return result;
       }
-
       function normalizeCategory(raw) {
         var v = String(raw || '').trim().toLowerCase();
         if (!v) return { category: 'บุคคลทั่วไป', warning: 'ไม่ได้ระบุประเภท ใช้ "บุคคลทั่วไป"' };
-        if (v.indexOf('ศิษย์') !== -1 || v.indexOf('alumni') !== -1 || v === 'วศ.') {
-          return { category: 'ศิษย์เก่า', warning: '' };
-        }
-        if (v.indexOf('องค์กร') !== -1 || v.indexOf('บริษัท') !== -1 || v.indexOf('corp') !== -1 || v.indexOf('company') !== -1) {
-          return { category: 'องค์กร/บริษัท', warning: '' };
-        }
-        if (v.indexOf('บุคคล') !== -1 || v.indexOf('ทั่วไป') !== -1 || v.indexOf('general') !== -1) {
-          return { category: 'บุคคลทั่วไป', warning: '' };
-        }
+        if (v.indexOf('ศิษย์') !== -1 || v.indexOf('alumni') !== -1 || v === 'วศ.') return { category: 'ศิษย์เก่า', warning: '' };
+        if (v.indexOf('องค์กร') !== -1 || v.indexOf('บริษัท') !== -1 || v.indexOf('corp') !== -1 || v.indexOf('company') !== -1) return { category: 'องค์กร/บริษัท', warning: '' };
+        if (v.indexOf('บุคคล') !== -1 || v.indexOf('ทั่วไป') !== -1 || v.indexOf('general') !== -1) return { category: 'บุคคลทั่วไป', warning: '' };
         return { category: 'บุคคลทั่วไป', warning: 'ไม่รู้จักประเภท "' + raw + '" ใช้ "บุคคลทั่วไป"' };
       }
-
       function parseBulkRows(text) {
         var cleaned = String(text || '').replace(/^\uFEFF/, '');
         var lines = cleaned.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-        var parsed = [];
-        var today = new Date().toISOString().slice(0, 10);
-
+        var parsed = [], today = new Date().toISOString().slice(0, 10);
         for (var i = 0; i < lines.length; i++) {
           var cols = splitDelimitedLine(lines[i], detectDelimiter(lines[i]));
           var firstLower = String(cols[0] || '').toLowerCase();
           if (i === 0 && (firstLower.indexOf('ชื่อผู้บริจาค') !== -1 || firstLower === 'name')) continue;
-
           var name = cols[0] || '';
           var catInfo = normalizeCategory(cols[1] || '');
           var amount = Number(String(cols[2] || '').replace(/[,฿บาท\s]/g, ''));
           var note = cols.slice(3).join(' ').trim();
-
-          var status = 'valid';
-          var message = note || '-';
-          if (!name) {
-            status = 'error';
-            message = 'ขาดชื่อผู้บริจาค';
-          } else if (!isFinite(amount) || amount <= 0) {
-            status = 'error';
-            message = 'ยอดบริจาคต้องมากกว่า 0';
-          } else if (catInfo.warning) {
-            status = 'warning';
-            message = [catInfo.warning, note].filter(Boolean).join(' · ');
-          }
-
-          parsed.push({
-            rowNumber: i + 1,
-            status: status,
-            name: name,
-            category: catInfo.category,
-            amount: isFinite(amount) ? amount : 0,
-            date: today,
-            note: note,
-            message: message
-          });
+          var status = 'valid', message = note || '-';
+          if (!name) { status = 'error'; message = 'ขาดชื่อผู้บริจาค'; }
+          else if (!isFinite(amount) || amount <= 0) { status = 'error'; message = 'ยอดบริจาคต้องมากกว่า 0'; }
+          else if (catInfo.warning) { status = 'warning'; message = [catInfo.warning, note].filter(Boolean).join(' · '); }
+          parsed.push({ rowNumber: i + 1, status: status, name: name, category: catInfo.category, amount: isFinite(amount) ? amount : 0, date: today, note: note, message: message });
         }
         return parsed;
       }
-
       function renderBulkPreview() {
         var textarea = document.getElementById('bulkInputTextarea');
         var tbody = document.getElementById('bulkPreviewTableBody');
         var summaryEl = document.getElementById('bulkSummaryText');
         var importBtn = document.getElementById('confirmBulkImportBtn');
-        if (!textarea || !tbody || !summaryEl || !importBtn) return;
-
         var rows = parseBulkRows(textarea.value);
         var validRows = rows.filter(function (r) { return r.status !== 'error'; });
         var errorCount = rows.length - validRows.length;
         var totalValidAmount = validRows.reduce(function (s, r) { return s + r.amount; }, 0);
-
         summaryEl.textContent = 'ตรวจสอบแล้ว ' + rows.length + ' แถว · พร้อมนำเข้า ' + validRows.length + ' แถว (ผิดพลาด ' + errorCount + ') · ยอดรวม ' + totalValidAmount.toLocaleString('th-TH') + ' บาท';
         importBtn.disabled = validRows.length === 0;
-
         if (!rows.length) {
           tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-500">วางข้อมูลหรืออัปโหลดไฟล์เพื่อดูตัวอย่างก่อนนำเข้า</td></tr>';
           return;
         }
-
         tbody.innerHTML = rows.map(function (r) {
-          var badge =
-            r.status === 'valid'
-              ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">พร้อม</span>'
-              : r.status === 'warning'
-              ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">เตือน</span>'
-              : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200">ผิดพลาด</span>';
-
-          return (
-            '<tr class="' + (r.status === 'error' ? 'bg-red-50/40' : '') + '">' +
-              '<td class="py-2 px-3 text-slate-500 tabular-nums">' + r.rowNumber + '</td>' +
-              '<td class="py-2 px-3">' + badge + '</td>' +
-              '<td class="py-2 px-3 font-medium text-slate-900">' + escapeHtml(r.name || '-') + '</td>' +
-              '<td class="py-2 px-3 text-slate-700">' + escapeHtml(r.category) + '</td>' +
-              '<td class="py-2 px-3 text-right font-semibold tabular-nums">' + Number(r.amount || 0).toLocaleString('th-TH') + '</td>' +
-              '<td class="py-2 px-3 text-slate-600">' + escapeHtml(r.message) + '</td>' +
-            '</tr>'
-          );
+          var badge = r.status === 'valid'
+            ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">พร้อม</span>'
+            : r.status === 'warning'
+            ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">เตือน</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200">ผิดพลาด</span>';
+          return '<tr class="' + (r.status === 'error' ? 'bg-red-50/40' : '') + '"><td class="py-2 px-3 text-slate-500 tabular-nums">' + r.rowNumber + '</td><td class="py-2 px-3">' + badge + '</td><td class="py-2 px-3 font-medium text-slate-900">' + escapeHtml(r.name || '-') + '</td><td class="py-2 px-3 text-slate-700">' + escapeHtml(r.category) + '</td><td class="py-2 px-3 text-right font-semibold tabular-nums">' + Number(r.amount || 0).toLocaleString('th-TH') + '</td><td class="py-2 px-3 text-slate-600">' + escapeHtml(r.message) + '</td></tr>';
         }).join('');
       }
-
       function downloadBulkTemplate() {
         var template = [
           'ชื่อผู้บริจาค,ประเภท,ยอดบริจาค,หมายเหตุ',
           'นายสมชาย วิศวกรรม,ศิษย์เก่า,5000,รุ่น วศ. 2540',
-          'บริษัท เทคโซลูชัน จำกัด,องค์กร/บริษัท,25000,สนับสนุนโครงการ',
-          'นางสาวกนกวรรณ มีสุข,บุคคลทั่วไป,1500,สมทบทุนปรับภูมิทัศน์'
+          'บริษัท เทคโซลูชัน จำกัด,องค์กร/บริษัท,25000,สนับสนุนโครงการ'
         ].join('\n');
         var blob = new Blob(['\uFEFF' + template], { type: 'text/csv;charset=utf-8;' });
         var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = 'donor-bulk-template.csv';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        var a = document.createElement('a'); a.href = url; a.download = 'donor-bulk-template.csv';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
         showToast('ดาวน์โหลดเทมเพลต CSV แล้ว');
       }
-
-      function confirmBulkImport() {
-        var textarea = document.getElementById('bulkInputTextarea');
-        if (!textarea) return;
-        var validRows = parseBulkRows(textarea.value).filter(function (r) { return r.status !== 'error'; });
-        if (!validRows.length) return;
-
-        var newRecords = validRows.map(function (r, i) {
-          return {
-            id: 'd-bulk-' + Date.now() + '-' + i,
-            projectId: 'landscape',
-            name: r.name,
-            category: r.category,
-            date: r.date,
-            amount: r.amount,
-            note: r.note
-          };
-        });
-
-        state.donors = newRecords.concat(state.donors);
-        saveDonors();
-        renderDonors();
-        renderDevDonorTable();
-        textarea.value = '';
-        renderBulkPreview();
-        showToast('นำเข้าผู้บริจาคสำเร็จ ' + newRecords.length + ' ราย');
-      }
-
       function exportCsv() {
         var rows = getFilteredDonors();
         var proj = state.projects.landscape || DEFAULT_PROJECTS.landscape;
-        var header = ['ลำดับ', 'โครงการ', 'ชื่อผู้บริจาค', 'ประเภท', 'หมายเหตุ', 'ยอดบริจาค (บาท)'];
-        var lines = [header.join(',')];
-
+        var lines = [['ลำดับ', 'โครงการ', 'ชื่อผู้บริจาค', 'ประเภท', 'หมายเหตุ', 'ยอดบริจาค (บาท)'].join(',')];
         for (var i = 0; i < rows.length; i++) {
           var r = rows[i];
-          var vals = [i + 1, proj.title, r.name, r.category, r.note || '', Number(r.amount || 0)].map(function (v) {
-            return '"' + String(v).replace(/"/g, '""') + '"';
-          });
-          lines.push(vals.join(','));
+          lines.push([i + 1, proj.title, r.name, r.category, r.note || '', Number(r.amount || 0)].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','));
         }
-
         var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
         var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = 'donors-landscape.csv';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        var a = document.createElement('a'); a.href = url; a.download = 'donors-landscape.csv';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
         showToast('ส่งออกไฟล์ CSV เรียบร้อยแล้ว');
       }
+
+      // Bridge hooks filled by Firebase module
+      window.__APP_BRIDGE__ = {
+        state: state,
+        renderProject: renderProject,
+        renderDonors: renderDonors,
+        renderDevDonorTable: renderDevDonorTable,
+        syncProjectEditorForm: syncProjectEditorForm,
+        renderDevVisibility: renderDevVisibility,
+        saveDonorsCache: saveDonorsCache,
+        saveProjectsCache: saveProjectsCache,
+        setSyncBadge: setSyncBadge,
+        showToast: showToast,
+        closeModal: closeModal,
+        openDevConsole: openDevConsole,
+        resetDonorForm: resetDonorForm,
+        renderBulkPreview: renderBulkPreview,
+        onSaveDonor: null,
+        onDeleteDonor: null,
+        onBulkImport: null,
+        onSaveProject: null,
+        onLogin: null,
+        onLogout: null
+      };
 
       function bindEvents() {
         document.getElementById('brandHomeBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
         document.getElementById('navHomeBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
         document.getElementById('navAboutBtn').addEventListener('click', function () { openModal('aboutModal'); });
-
         document.getElementById('openDrawerBtn').addEventListener('click', function () { toggleDrawer(true); });
         document.getElementById('closeDrawerBtn').addEventListener('click', function () { toggleDrawer(false); });
         document.getElementById('drawerBackdrop').addEventListener('click', function () { toggleDrawer(false); });
-
-        document.getElementById('drawerHomeBtn').addEventListener('click', function () {
-          toggleDrawer(false);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        document.getElementById('drawerAboutBtn').addEventListener('click', function () {
-          toggleDrawer(false);
-          openModal('aboutModal');
-        });
-        document.getElementById('drawerDevBtn').addEventListener('click', function () {
-          toggleDrawer(false);
-          openDevConsole();
-        });
+        document.getElementById('drawerHomeBtn').addEventListener('click', function () { toggleDrawer(false); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        document.getElementById('drawerAboutBtn').addEventListener('click', function () { toggleDrawer(false); openModal('aboutModal'); });
+        document.getElementById('drawerDevBtn').addEventListener('click', function () { toggleDrawer(false); openDevConsole(); });
         document.getElementById('drawerLogoutDevBtn').addEventListener('click', function () {
-          state.isDevUnlocked = false;
           toggleDrawer(false);
-          closeModal('devConsoleModal');
-          renderDevVisibility();
-          showToast('ออกจากโหมดนักพัฒนาแล้ว');
+          if (window.__APP_BRIDGE__.onLogout) window.__APP_BRIDGE__.onLogout();
         });
-
         document.getElementById('quickOpenDevConsoleBtn').addEventListener('click', openDevConsole);
         document.getElementById('consoleLogoutBtn').addEventListener('click', function () {
-          state.isDevUnlocked = false;
-          closeModal('devConsoleModal');
-          renderDevVisibility();
-          showToast('ออกจากโหมดนักพัฒนาแล้ว');
+          if (window.__APP_BRIDGE__.onLogout) window.__APP_BRIDGE__.onLogout();
         });
 
         var closers = document.querySelectorAll('[data-close-modal]');
         for (var i = 0; i < closers.length; i++) {
-          (function (btn) {
-            btn.addEventListener('click', function () { closeModal(btn.getAttribute('data-close-modal')); });
-          })(closers[i]);
+          (function (btn) { btn.addEventListener('click', function () { closeModal(btn.getAttribute('data-close-modal')); }); })(closers[i]);
         }
-
         var catBtns = document.querySelectorAll('.cat-btn');
         for (var j = 0; j < catBtns.length; j++) {
           (function (btn) {
-            btn.addEventListener('click', function () {
-              state.activeCategory = btn.getAttribute('data-category');
-              renderCategoryFilters();
-              renderDonors();
-            });
+            btn.addEventListener('click', function () { state.activeCategory = btn.getAttribute('data-category'); renderCategoryFilters(); renderDonors(); });
           })(catBtns[j]);
         }
-
-        document.getElementById('searchInput').addEventListener('input', function (e) {
-          state.searchQuery = e.target.value;
-          renderDonors();
-        });
+        document.getElementById('searchInput').addEventListener('input', function (e) { state.searchQuery = e.target.value; renderDonors(); });
         document.getElementById('searchBtn').addEventListener('click', renderDonors);
-
-        document.getElementById('sortSelect').addEventListener('change', function (e) {
-          state.sortBy = e.target.value;
-          renderDonors();
-        });
-
+        document.getElementById('sortSelect').addEventListener('change', function (e) { state.sortBy = e.target.value; renderDonors(); });
         document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
 
         document.getElementById('bulkInputTextarea').addEventListener('input', renderBulkPreview);
         document.getElementById('insertBulkSampleBtn').addEventListener('click', function () {
           document.getElementById('bulkInputTextarea').value = [
             'นายสมชาย วิศวกรรม, ศิษย์เก่า, 5000, รุ่น วศ. 2540',
-            'บริษัท เทคโซลูชัน จำกัด, องค์กร/บริษัท, 25000, สนับสนุนโครงการ',
-            'นางสาวกนกวรรณ มีสุข, บุคคลทั่วไป, 1500, สมทบทุนปรับภูมิทัศน์',
-            'นายวิชัย รุ่น 42, alumni, 3000, ภาควิชาไฟฟ้า'
+            'บริษัท เทคโซลูชัน จำกัด, องค์กร/บริษัท, 25000, สนับสนุนโครงการ'
           ].join('\n');
           renderBulkPreview();
-          showToast('แทรกตัวอย่างข้อมูลแบบกลุ่มแล้ว');
         });
         document.getElementById('downloadBulkTemplateBtn').addEventListener('click', downloadBulkTemplate);
-        document.getElementById('clearBulkBtn').addEventListener('click', function () {
-          document.getElementById('bulkInputTextarea').value = '';
-          renderBulkPreview();
-        });
-        document.getElementById('confirmBulkImportBtn').addEventListener('click', confirmBulkImport);
+        document.getElementById('clearBulkBtn').addEventListener('click', function () { document.getElementById('bulkInputTextarea').value = ''; renderBulkPreview(); });
         document.getElementById('bulkFileInput').addEventListener('change', function (e) {
           var file = e.target.files && e.target.files[0];
           if (!file) return;
           var reader = new FileReader();
-          reader.onload = function () {
-            document.getElementById('bulkInputTextarea').value = String(reader.result || '');
-            renderBulkPreview();
-            showToast('โหลดไฟล์ ' + file.name + ' แล้ว');
-          };
+          reader.onload = function () { document.getElementById('bulkInputTextarea').value = String(reader.result || ''); renderBulkPreview(); };
           reader.readAsText(file, 'utf-8');
           e.target.value = '';
+        });
+        document.getElementById('confirmBulkImportBtn').addEventListener('click', function () {
+          var validRows = parseBulkRows(document.getElementById('bulkInputTextarea').value).filter(function (r) { return r.status !== 'error'; });
+          if (!validRows.length || !window.__APP_BRIDGE__.onBulkImport) return;
+          window.__APP_BRIDGE__.onBulkImport(validRows);
         });
 
         document.getElementById('devLoginForm').addEventListener('submit', function (e) {
           e.preventDefault();
-          var entered = document.getElementById('devPasscodeInput').value.trim().toUpperCase();
-          var expected = getPasscode().trim().toUpperCase();
-          if (entered === expected) {
-            state.isDevUnlocked = true;
-            document.getElementById('devLoginError').classList.add('hidden');
-            closeModal('devLoginModal');
-            renderDevVisibility();
-            showToast('เข้าสู่โหมดนักพัฒนาสำเร็จ');
-            openDevConsole();
-          } else {
-            document.getElementById('devLoginError').classList.remove('hidden');
-          }
+          var email = document.getElementById('devEmailInput').value.trim();
+          var pass = document.getElementById('devPasscodeInput').value;
+          if (window.__APP_BRIDGE__.onLogin) window.__APP_BRIDGE__.onLogin(email, pass);
         });
 
         var devTabs = document.querySelectorAll('.dev-tab');
         for (var k = 0; k < devTabs.length; k++) {
-          (function (btn) {
-            btn.addEventListener('click', function () { setDevTab(btn.getAttribute('data-dev-tab')); });
-          })(devTabs[k]);
+          (function (btn) { btn.addEventListener('click', function () { setDevTab(btn.getAttribute('data-dev-tab')); }); })(devTabs[k]);
         }
 
         document.getElementById('cancelEditDonorBtn').addEventListener('click', resetDonorForm);
-
         document.getElementById('donorForm').addEventListener('submit', function (e) {
           e.preventDefault();
           var editId = document.getElementById('donorEditId').value;
@@ -1297,29 +905,15 @@
             amount: Math.max(0, Number(document.getElementById('donorAmount').value || 0)),
             note: document.getElementById('donorNote').value.trim()
           };
-          if (!record.name) return;
-
-          if (editId) {
-            state.donors = state.donors.map(function (d) { return d.id === editId ? record : d; });
-            showToast('แก้ไขข้อมูลผู้บริจาคแล้ว');
-          } else {
-            state.donors.unshift(record);
-            showToast('เพิ่มผู้บริจาคใหม่แล้ว');
-          }
-          saveDonors();
-          resetDonorForm();
-          renderDevDonorTable();
-          renderDonors();
+          if (!record.name || !window.__APP_BRIDGE__.onSaveDonor) return;
+          window.__APP_BRIDGE__.onSaveDonor(record);
         });
 
         document.getElementById('devDonorTableBody').addEventListener('click', function (e) {
           var editBtn = e.target.closest('[data-edit-donor]');
           if (editBtn) {
             var id = editBtn.getAttribute('data-edit-donor');
-            var target = null;
-            for (var i = 0; i < state.donors.length; i++) {
-              if (state.donors[i].id === id) { target = state.donors[i]; break; }
-            }
+            var target = state.donors.find(function (d) { return d.id === id; });
             if (!target) return;
             document.getElementById('donorEditId').value = target.id;
             document.getElementById('donorFormTitle').textContent = 'แก้ไขข้อมูลผู้บริจาค';
@@ -1327,60 +921,30 @@
             document.getElementById('cancelEditDonorBtn').classList.remove('hidden');
             document.getElementById('donorName').value = target.name;
             document.getElementById('donorCategory').value = target.category;
-            document.getElementById('donorDate').value = target.date;
+            document.getElementById('donorDate').value = target.date || new Date().toISOString().slice(0, 10);
             document.getElementById('donorAmount').value = target.amount;
             document.getElementById('donorNote').value = target.note || '';
             return;
           }
-
           var delBtn = e.target.closest('[data-delete-donor]');
-          if (delBtn) {
-            var delId = delBtn.getAttribute('data-delete-donor');
-            state.donors = state.donors.filter(function (d) { return d.id !== delId; });
-            saveDonors();
-            renderDevDonorTable();
-            renderDonors();
-            showToast('ลบรายชื่อผู้บริจาคแล้ว');
+          if (delBtn && window.__APP_BRIDGE__.onDeleteDonor) {
+            window.__APP_BRIDGE__.onDeleteDonor(delBtn.getAttribute('data-delete-donor'));
           }
         });
 
         document.getElementById('projectEditForm').addEventListener('submit', function (e) {
           e.preventDefault();
-          state.projects.landscape = {
+          var proj = {
             id: 'landscape',
             title: document.getElementById('editProjectTitle').value.trim(),
             description: document.getElementById('editProjectDesc').value.trim()
           };
-          saveProjects();
-          renderProject();
-          showToast('บันทึกข้อมูลโครงการแล้ว');
-        });
-
-        document.getElementById('passcodeForm').addEventListener('submit', function (e) {
-          e.preventDefault();
-          var nextPass = document.getElementById('newPasscodeInput').value.trim();
-          if (!nextPass) return;
-          safeSetStorage(STORAGE_PASSCODE_KEY, nextPass);
-          document.getElementById('newPasscodeInput').value = '';
-          showToast('อัปเดตรหัสผ่านนักพัฒนาแล้ว');
-        });
-
-        document.getElementById('resetSampleDataBtn').addEventListener('click', function () {
-          state.projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
-          state.donors = SAMPLE_DONORS.slice();
-          safeSetStorage(STORAGE_PASSCODE_KEY, DEFAULT_PASSCODE);
-          saveProjects();
-          saveDonors();
-          renderProject();
-          renderDonors();
-          renderDevDonorTable();
-          syncProjectEditorForm();
-          showToast('รีเซ็ตข้อมูลและรหัสผ่าน KNE001 เรียบร้อยแล้ว');
+          if (window.__APP_BRIDGE__.onSaveProject) window.__APP_BRIDGE__.onSaveProject(proj);
         });
       }
 
       document.addEventListener('DOMContentLoaded', function () {
-        loadState();
+        loadCache();
         bindEvents();
         renderProject();
         renderCategoryFilters();
@@ -1388,6 +952,155 @@
         renderDonors();
       });
     })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, writeBatch
+    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDZ9B2gBuvwzgPaARYzBmYAYeNfAW3y4aI",
+      authDomain: "landscape-eng.firebaseapp.com",
+      projectId: "landscape-eng",
+      storageBucket: "landscape-eng.firebasestorage.app",
+      messagingSenderId: "625652203198",
+      appId: "1:625652203198:web:6eff3a834cf0be629628ef",
+      measurementId: "G-59NXBY3FXX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const bridge = window.__APP_BRIDGE__;
+
+    onAuthStateChanged(auth, (user) => {
+      bridge.state.isDevUnlocked = Boolean(user);
+      bridge.renderDevVisibility();
+    });
+
+    onSnapshot(doc(db, 'projects', 'landscape'), (snap) => {
+      if (snap.exists()) {
+        const data = snap.data();
+        bridge.state.projects.landscape = {
+          id: 'landscape',
+          title: data.title || bridge.state.projects.landscape.title,
+          description: data.description || bridge.state.projects.landscape.description
+        };
+        bridge.saveProjectsCache();
+        bridge.renderProject();
+        bridge.syncProjectEditorForm();
+      }
+      bridge.setSyncBadge('ซิงก์ Firebase แล้ว', 'ok');
+    }, (err) => {
+      console.error(err);
+      bridge.setSyncBadge('ใช้แคชในเครื่อง', 'err');
+    });
+
+    onSnapshot(collection(db, 'donors'), (snap) => {
+      const list = [];
+      snap.forEach((d) => {
+        const v = d.data();
+        list.push({
+          id: d.id,
+          projectId: 'landscape',
+          name: v.name || '',
+          category: v.category || 'บุคคลทั่วไป',
+          date: v.date || '',
+          amount: Number(v.amount || 0),
+          note: v.note || ''
+        });
+      });
+      bridge.state.donors = list;
+      bridge.saveDonorsCache();
+      bridge.renderDonors();
+      bridge.renderDevDonorTable();
+      bridge.setSyncBadge('ซิงก์ Firebase แล้ว', 'ok');
+    }, (err) => {
+      console.error(err);
+      bridge.setSyncBadge('ใช้แคชในเครื่อง', 'err');
+    });
+
+    bridge.onLogin = async (email, password) => {
+      const errEl = document.getElementById('devLoginError');
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        errEl.classList.add('hidden');
+        bridge.closeModal('devLoginModal');
+        bridge.showToast('เข้าสู่ระบบแอดมินสำเร็จ');
+        bridge.openDevConsole();
+      } catch (_e) {
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    bridge.onLogout = async () => {
+      await signOut(auth);
+      bridge.closeModal('devConsoleModal');
+      bridge.showToast('ออกจากโหมดนักพัฒนาแล้ว');
+    };
+
+    bridge.onSaveDonor = async (record) => {
+      try {
+        await setDoc(doc(db, 'donors', record.id), {
+          projectId: 'landscape',
+          name: record.name,
+          category: record.category,
+          date: record.date,
+          amount: Number(record.amount || 0),
+          note: record.note || ''
+        });
+        bridge.resetDonorForm();
+        bridge.showToast('บันทึกลง Firebase แล้ว');
+      } catch (_e) {
+        bridge.showToast('บันทึกไม่สำเร็จ (ต้องล็อกอินแอดมิน)');
+      }
+    };
+
+    bridge.onDeleteDonor = async (id) => {
+      try {
+        await deleteDoc(doc(db, 'donors', id));
+        bridge.showToast('ลบข้อมูลจาก Firebase แล้ว');
+      } catch (_e) {
+        bridge.showToast('ลบไม่สำเร็จ (ต้องล็อกอินแอดมิน)');
+      }
+    };
+
+    bridge.onBulkImport = async (validRows) => {
+      try {
+        const batch = writeBatch(db);
+        validRows.forEach((r, idx) => {
+          const id = 'd-bulk-' + Date.now() + '-' + idx;
+          batch.set(doc(db, 'donors', id), {
+            projectId: 'landscape',
+            name: r.name,
+            category: r.category,
+            date: r.date,
+            amount: Number(r.amount || 0),
+            note: r.note || ''
+          });
+        });
+        await batch.commit();
+        document.getElementById('bulkInputTextarea').value = '';
+        bridge.renderBulkPreview();
+        bridge.showToast('นำเข้าลง Firebase สำเร็จ ' + validRows.length + ' ราย');
+      } catch (_e) {
+        bridge.showToast('นำเข้าไม่สำเร็จ (ต้องล็อกอินแอดมิน)');
+      }
+    };
+
+    bridge.onSaveProject = async (proj) => {
+      try {
+        await setDoc(doc(db, 'projects', 'landscape'), proj);
+        bridge.showToast('บันทึกข้อมูลโครงการลง Firebase แล้ว');
+      } catch (_e) {
+        bridge.showToast('บันทึกไม่สำเร็จ (ต้องล็อกอินแอดมิน)');
+      }
+    };
   </script>
 </body>
 </html>
