@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบข้อมูลผู้บริจาค - สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-crimson: #8B1E24;
+      --brand-crimson-deep: #6B1419;
+      --brand-crimson-bright: #B91C1C;
+      --brand-gold: #B45309;
+      --surface-tint: #FDF8F8;
+    }
+    body {
+      font-family: 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+      background-color: var(--surface-tint);
+      background-image: radial-gradient(circle at 10% 0%, rgba(139, 30, 36, 0.08), transparent 44%),
+                        radial-gradient(circle at 90% 6%, rgba(180, 83, 9, 0.06), transparent 45%);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .card-elevated {
+      background: #ffffff;
+      border: 1px solid #ead8d9;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -18px rgba(139, 30, 36, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-900">
+
+  <!-- แถบข้อมูลสถาบันด้านบนสุด (สีแดงวิศวะ) -->
+  <div class="bg-[#8B1E24] text-red-50 text-xs border-b border-[#6B1419]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 truncate">
+        <span>คณะวิศวกรรมศาสตร์ มจพ.</span>
+        <span class="hidden sm:inline text-red-200/70">|</span>
+        <span class="hidden sm:inline text-red-100">pr@eng.kmutnb.ac.th</span>
+      </div>
+      <div class="text-amber-200 font-medium">
+        ระบบข้อมูลผู้บริจาค (Alumni Donor Portal)
+      </div>
+    </div>
+  </div>
+
+  <!-- ส่วนหัวเว็บไซต์ (Header) -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#ead8d9] shadow-[0_4px_20px_-12px_rgba(139,30,36,0.2)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- โลโก้สมาคมศิษย์เก่าวิศวกรรมศาสตร์ มจพ. และชื่อสมาคม -->
+      <button
+        type="button"
+        id="brandHomeBtn"
+        class="flex items-center gap-3 text-left group focus:outline-none min-w-0"
+      >
+        <div class="w-12 h-12 rounded-xl bg-[#FEF2F2] border border-[#e5c7c9] p-1 flex items-center justify-center shrink-0 shadow-xs group-hover:border-[#8B1E24]/60 transition">
+          <!-- ตราสัญลักษณ์สมาคมศิษย์เก่าวิศวกรรมศาสตร์ มจพ. (SVG ฝังในไฟล์ ใช้งานออฟไลน์ได้) -->
+          <svg class="w-full h-full text-[#8B1E24]" viewBox="0 0 120 120" fill="none" aria-label="ตราสัญลักษณ์สมาคมศิษย์เก่าวิศวกรรมศาสตร์ มจพ.">
+            <path d="M60 8 L63 22 L57 22 Z" fill="currentColor" />
+            <path d="M40 14 L49 27 L43 30 Z" fill="currentColor" />
+            <path d="M80 14 L77 30 L71 27 Z" fill="currentColor" />
+            <path d="M24 28 L39 36 L35 41 Z" fill="currentColor" />
+            <path d="M96 28 L85 41 L81 36 Z" fill="currentColor" />
+            <path d="M16 46 L34 48 L32 54 Z" fill="currentColor" />
+            <path d="M104 46 L88 54 L86 48 Z" fill="currentColor" />
+            <circle cx="60" cy="28" r="4" fill="#6B1419" />
+            <path d="M55 36 L65 36 L72 64 L48 64 Z" fill="currentColor" />
+            <rect x="44" y="66" width="32" height="6" rx="1" fill="currentColor" />
+            <path d="M38 75 L82 75 L88 94 L32 94 Z" fill="currentColor" />
+            <path d="M50 94 L50 81 Q60 76 70 81 L70 94 Z" fill="#ffffff" />
+            <text x="60" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#6B1419">๕</text>
+            <path d="M12 84 Q60 112 108 84 L102 102 Q60 118 18 102 Z" fill="#B45309" />
+            <rect x="42" y="104" width="36" height="13" rx="2" fill="#8B1E24" />
+            <text x="60" y="114" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">มจพ</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-display text-sm sm:text-base font-bold text-[#8B1E24] truncate">
+            สมาคมศิษย์เก่า วิศวกรรมศาสตร์
+          </div>
+          <div class="text-xs text-slate-600 truncate">
+            มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ มจพ.
+          </div>
+        </div>
+      </button>
+
+      <!-- เมนูหลักและปุ่มลิ้นชัก -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          id="navHomeBtn"
+          class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-[#8B1E24] hover:bg-[#FEF2F2] transition"
+        >
+          หน้าหลัก
+        </button>
+        <button
+          type="button"
+          id="navAboutBtn"
+          class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-[#8B1E24] hover:bg-[#FEF2F2] transition"
+        >
+          เกี่ยวกับเรา
+        </button>
+        <button
+          type="button"
+          id="openDrawerBtn"
+          aria-label="เปิดเมนูเพิ่มเติม"
+          class="p-2.5 rounded-xl border border-[#e5c7c9] bg-white text-[#8B1E24] hover:border-[#8B1E24] hover:bg-[#FEF2F2] transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- เนื้อหาหลัก -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- แถบโครงการและส่งออก CSV (เหลือเฉพาะโครงการปรับภูมิทัศน์ ไม่มีปุ่ม + เพิ่มผู้บริจาค บนหน้าสาธารณะ) -->
+    <section class="card-elevated rounded-2xl p-3 sm:p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="โครงการที่เปิดรับบริจาค">
+        <button
+          type="button"
+          data-project-tab="landscape"
+          class="project-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition border"
+        >
+          โครงการปรับภูมิทัศน์ คณะวิศวกรรมศาสตร์
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 self-start md:self-auto">
+        <span id="devStatusBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FEF2F2] text-[#8B1E24] border border-[#e5c7c9]">
+          <span class="w-2 h-2 rounded-full bg-[#B91C1C]"></span>
+          โหมดนักพัฒนาเปิดอยู่
+        </span>
+        <button
+          type="button"
+          id="exportCsvBtn"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#FEF2F2] text-[#8B1E24] hover:bg-[#fee2e2] border border-[#e5c7c9] transition inline-flex items-center gap-2"
+        >
+          <svg class="w-4 h-4 text-[#8B1E24]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+          </svg>
+          ส่งออก CSV
+        </button>
+      </div>
+    </section>
+
+    <!-- ข้อมูลโครงการ (ไม่มีแถบสถานะ/รหัสโครงการ และไม่มีการ์ดเป้าหมายโครงการ) -->
+    <section class="card-elevated rounded-2xl p-5 sm:p-7 space-y-4 relative overflow-hidden">
+      <div class="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#8B1E24] via-[#B91C1C] to-[#D97706]"></div>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pl-2">
+        <h1 id="projectTitle" class="text-2xl sm:text-3xl font-bold text-[#8B1E24] tracking-tight">
+          โครงการปรับภูมิทัศน์ คณะวิศวกรรมศาสตร์
+        </h1>
+        <button
+          type="button"
+          id="quickOpenDevConsoleBtn"
+          class="hidden self-start sm:self-auto px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] shadow-sm transition"
+        >
+          จัดการข้อมูล (นักพัฒนา)
+        </button>
+      </div>
+
+      <div class="rounded-xl border border-[#ead8d9] bg-[#FDF8F8] p-4 sm:p-5 ml-2">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[#8B1E24] mb-1.5">
+          รายละเอียดโครงการ
+        </div>
+        <p id="projectDescription" class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          ปรับปรุงพื้นที่สีเขียว ทางเดินเชื่อมอาคาร ลานอเนกประสงค์ และระบบไฟส่องสว่างภายในคณะวิศวกรรมศาสตร์ มจพ. เพื่อสร้างบรรยากาศการเรียนรู้ที่ปลอดภัย ร่มรื่น และเอื้อต่อการทำงานร่วมกันของนักศึกษา คณาจารย์ และศิษย์เก่า
+        </p>
+      </div>
+    </section>
+
+    <!-- การ์ดสรุปยอด (2 คอลัมน์: ยอดบริจาครวม และ จำนวนผู้บริจาค) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="card-elevated rounded-2xl p-5 sm:p-6">
+        <div class="flex items-center justify-between">
+          <div class="text-sm font-medium text-slate-600">ยอดบริจาครวม</div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF2F2] text-[#8B1E24] border border-[#e5c7c9]">THB</span>
+        </div>
+        <div id="totalAmountText" class="font-display tabular-nums text-2xl sm:text-3xl font-bold text-[#8B1E24] mt-2">0 บาท</div>
+        <div class="text-xs text-slate-500 mt-1.5">ยอดรวมเฉพาะโครงการและตัวกรองปัจจุบัน</div>
+      </div>
+
+      <div class="card-elevated rounded-2xl p-5 sm:p-6">
+        <div class="flex items-center justify-between">
+          <div class="text-sm font-medium text-slate-600">จำนวนผู้บริจาค</div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-[#B45309] border border-amber-200">DONORS</span>
+        </div>
+        <div id="donorCountText" class="font-display tabular-nums text-2xl sm:text-3xl font-bold text-slate-900 mt-2">0 ราย</div>
+        <div class="text-xs text-slate-500 mt-1.5">รวมศิษย์เก่า องค์กร/บริษัท และบุคคลทั่วไป</div>
+      </div>
+    </section>
+
+    <!-- รายชื่อผู้บริจาค -->
+    <section class="card-elevated rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-[#8B1E24]">รายชื่อผู้บริจาค</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            ข้อมูลบันทึกลงในเบราว์เซอร์ (localStorage) สามารถค้นหา กรอง หรือส่งออก CSV ได้
+          </p>
+        </div>
+
+        <!-- ช่องค้นหารายชื่อ -->
+        <div class="flex items-center rounded-xl border border-[#d8b8ba] bg-white overflow-hidden focus-within:ring-2 focus-within:ring-[#8B1E24]/20 focus-within:border-[#8B1E24] w-full lg:w-80 transition">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="ค้นหารายชื่อหรือหมายเหตุ..."
+            class="w-full px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none"
+          />
+          <button
+            type="button"
+            id="searchBtn"
+            aria-label="ค้นหารายชื่อ"
+            class="px-3.5 py-2.5 bg-[#FEF2F2] hover:bg-[#fee2e2] text-[#8B1E24] border-l border-[#e5c7c9] transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ตัวกรองประเภทและเรียงลำดับ -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+          <button type="button" data-category="ทั้งหมด" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition">ทั้งหมด</button>
+          <button type="button" data-category="ศิษย์เก่า" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition">ศิษย์เก่า</button>
+          <button type="button" data-category="องค์กร/บริษัท" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition">องค์กร/บริษัท</button>
+          <button type="button" data-category="บุคคลทั่วไป" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition">บุคคลทั่วไป</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="sortSelect" class="text-xs sm:text-sm text-slate-600 shrink-0">เรียงลำดับ:</label>
+          <select
+            id="sortSelect"
+            class="rounded-xl border border-[#d8b8ba] bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20"
+          >
+            <option value="amount_desc">ยอดมากไปน้อย</option>
+            <option value="amount_asc">ยอดน้อยไปมาก</option>
+            <option value="date_desc">วันที่ล่าสุด</option>
+            <option value="name_asc">ชื่อ ก-ฮ</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ตารางรายชื่อ (ไม่มีปุ่มแก้ไข/ลบในแถวหน้าสาธารณะ) -->
+      <div class="table-wrap rounded-xl border border-[#ead8d9]">
+        <table class="w-full text-left border-collapse min-w-[640px]">
+          <thead>
+            <tr class="bg-[#FDF2F2] border-b border-[#ead8d9] text-xs font-semibold text-[#8B1E24]">
+              <th class="py-3.5 px-4 w-16">ลำดับ</th>
+              <th class="py-3.5 px-4">ชื่อผู้บริจาค</th>
+              <th class="py-3.5 px-4 w-36">ประเภท</th>
+              <th class="py-3.5 px-4 w-32">วันที่</th>
+              <th class="py-3.5 px-4">หมายเหตุ</th>
+              <th class="py-3.5 px-4 text-right w-40">ยอดบริจาค (บาท)</th>
+            </tr>
+          </thead>
+          <tbody id="donorTableBody" class="divide-y divide-[#f3e6e7] text-sm text-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ส่วนท้าย (Footer) -->
+  <footer class="border-t border-[#ead8d9] bg-white mt-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ. — ระบบข้อมูลผู้บริจาค</div>
+      <div>การเพิ่ม/แก้ไข/ลบรายชื่อและรายละเอียดโครงการอยู่ภายใต้โหมดนักพัฒนา</div>
+    </div>
+  </footer>
+
+  <!-- ฉากหลังลิ้นชัก (Drawer Backdrop) -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-slate-900/45 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- ลิ้นชักด้านข้าง (Side Drawer) -->
+  <aside
+    id="sideDrawer"
+    class="fixed top-0 right-0 z-50 h-full w-80 max-w-[88vw] bg-white shadow-2xl border-l border-[#ead8d9] translate-x-full transition-transform duration-200 flex flex-col"
+  >
+    <div class="p-4 border-b border-[#6B1419] flex items-center justify-between gap-3 bg-[#8B1E24] text-white">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-white p-1 flex items-center justify-center shrink-0">
+          <svg class="w-full h-full text-[#8B1E24]" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <path d="M60 8 L63 22 L57 22 Z" fill="currentColor" />
+            <path d="M55 36 L65 36 L72 64 L48 64 Z" fill="currentColor" />
+            <path d="M38 75 L82 75 L88 94 L32 94 Z" fill="currentColor" />
+            <rect x="42" y="104" width="36" height="13" rx="2" fill="#6B1419" />
+          </svg>
+        </div>
+        <div class="font-bold text-sm truncate">เมนูสมาคมศิษย์เก่า</div>
+      </div>
+      <button type="button" id="closeDrawerBtn" class="p-1.5 rounded-lg text-red-100 hover:bg-white/10">✕</button>
+    </div>
+
+    <div class="p-4 space-y-2 flex-1">
+      <button
+        type="button"
+        id="drawerHomeBtn"
+        class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-800 hover:bg-[#FEF2F2] hover:text-[#8B1E24] transition"
+      >
+        หน้าหลัก
+      </button>
+      <button
+        type="button"
+        id="drawerAboutBtn"
+        class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-800 hover:bg-[#FEF2F2] hover:text-[#8B1E24] transition"
+      >
+        เกี่ยวกับเรา
+      </button>
+      <button
+        type="button"
+        id="drawerDevBtn"
+        class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#8B1E24] bg-[#FEF2F2] hover:bg-[#fee2e2] border border-[#e5c7c9] transition"
+      >
+        นักพัฒนา (เข้ารหัส)
+      </button>
+      <button
+        type="button"
+        id="drawerLogoutDevBtn"
+        class="hidden w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 transition"
+      >
+        ออกจากโหมดนักพัฒนา
+      </button>
+    </div>
+
+    <div class="p-4 border-t border-slate-100 text-xs text-slate-400">
+      รหัสเริ่มต้นนักพัฒนา: <span class="font-mono text-slate-600">KNE001</span>
+    </div>
+  </aside>
+
+  <!-- โมดอล: เกี่ยวกับเรา -->
+  <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-[#ead8d9] shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#6B1419] flex items-center justify-between bg-[#8B1E24] text-white">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-white p-1 flex items-center justify-center shrink-0">
+            <svg class="w-full h-full text-[#8B1E24]" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <path d="M60 8 L63 22 L57 22 Z" fill="currentColor" />
+              <path d="M55 36 L65 36 L72 64 L48 64 Z" fill="currentColor" />
+              <path d="M38 75 L82 75 L88 94 L32 94 Z" fill="currentColor" />
+              <rect x="42" y="104" width="36" height="13" rx="2" fill="#6B1419" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold">เกี่ยวกับเรา</h3>
+        </div>
+        <button type="button" data-close-modal="aboutModal" class="p-1.5 rounded-lg text-red-100 hover:bg-white/10">✕</button>
+      </div>
+      <div class="p-6 space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p>
+          <strong>สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ.</strong> ทำหน้าที่เชื่อมโยงเครือข่ายศิษย์เก่า คณาจารย์ และนักศึกษา เพื่อสนับสนุนการพัฒนาคณะวิศวกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ
+        </p>
+        <p>
+          ระบบข้อมูลผู้บริจาคนี้จัดทำขึ้นเพื่อความโปร่งใสในการติดตามโครงการระดมทุนและการบันทึกข้อมูลผู้มีอุปการคุณ
+        </p>
+      </div>
+      <div class="px-6 py-3.5 bg-[#FDF8F8] border-t border-[#ead8d9] flex justify-end">
+        <button type="button" data-close-modal="aboutModal" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419]">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- โมดอล: เข้าสู่ระบบนักพัฒนาด้วยรหัส -->
+  <div id="devLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-[#ead8d9] shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#ead8d9] flex items-center justify-between">
+        <h3 class="text-lg font-bold text-[#8B1E24]">เข้าสู่โหมดนักพัฒนา</h3>
+        <button type="button" data-close-modal="devLoginModal" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">✕</button>
+      </div>
+      <form id="devLoginForm" class="p-6 space-y-4">
+        <div>
+          <label for="devPasscodeInput" class="block text-sm font-medium text-slate-700 mb-1.5">
+            รหัสผ่านนักพัฒนา
+          </label>
+          <input
+            type="password"
+            id="devPasscodeInput"
+            autocomplete="current-password"
+            placeholder="กรอกรหัสผ่าน เช่น KNE001"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24]"
+            required
+          />
+          <p class="text-xs text-slate-500 mt-1.5">
+            รหัสผ่านเริ่มต้น: <span class="font-mono font-semibold text-slate-700">KNE001</span>
+          </p>
+        </div>
+
+        <p id="devLoginError" class="hidden text-xs text-red-700 font-medium bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+          รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+        </p>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="devLoginModal" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">
+            ยกเลิก
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] transition">
+            ยืนยันรหัสผ่าน
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- โมดอล: คอนโซลนักพัฒนา (จัดการรายชื่อ แก้ไขรายละเอียดโครงการ เปลี่ยนรหัส) -->
+  <div id="devConsoleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] border border-[#ead8d9] shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#ead8d9] flex items-center justify-between gap-3 bg-[#FDF8F8]">
+        <div>
+          <h3 class="text-lg font-bold text-[#8B1E24]">คอนโซลนักพัฒนา</h3>
+          <p class="text-xs text-slate-500">เพิ่ม/แก้ไข/ลบรายชื่อผู้บริจาค แก้ไขรายละเอียดโครงการ และตั้งค่ารหัสผ่าน</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="consoleLogoutBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-100">
+            ออกจากโหมด
+          </button>
+          <button type="button" data-close-modal="devConsoleModal" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">✕</button>
+        </div>
+      </div>
+
+      <!-- แท็บภายในคอนโซล -->
+      <div class="px-5 pt-3 border-b border-slate-200 flex flex-wrap gap-2 bg-white">
+        <button type="button" data-dev-tab="donors" class="dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2">
+          จัดการรายชื่อผู้บริจาค
+        </button>
+        <button type="button" data-dev-tab="project" class="dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2">
+          แก้ไขรายละเอียดโครงการ
+        </button>
+        <button type="button" data-dev-tab="settings" class="dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2">
+          รหัสผ่านและรีเซ็ตข้อมูล
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-6">
+        <!-- แท็บ 1: จัดการรายชื่อผู้บริจาค -->
+        <div id="devTabDonors" class="space-y-5">
+          <form id="donorForm" class="rounded-xl border border-[#ead8d9] bg-[#FDF8F8] p-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="donorFormTitle" class="text-sm font-bold text-[#8B1E24]">เพิ่มผู้บริจาคใหม่</h4>
+              <button type="button" id="cancelEditDonorBtn" class="hidden text-xs font-semibold text-slate-600 hover:text-slate-900">
+                ยกเลิกการแก้ไข
+              </button>
+            </div>
+            <input type="hidden" id="donorEditId" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div>
+                <label for="donorName" class="block text-xs font-medium text-slate-700 mb-1">ชื่อผู้บริจาค</label>
+                <input type="text" id="donorName" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="เช่น นายสมชาย วิศวกรรม" />
+              </div>
+              <div>
+                <label for="donorCategory" class="block text-xs font-medium text-slate-700 mb-1">ประเภท</label>
+                <select id="donorCategory" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                  <option value="ศิษย์เก่า">ศิษย์เก่า</option>
+                  <option value="องค์กร/บริษัท">องค์กร/บริษัท</option>
+                  <option value="บุคคลทั่วไป">บุคคลทั่วไป</option>
+                </select>
+              </div>
+              <div>
+                <label for="donorProject" class="block text-xs font-medium text-slate-700 mb-1">โครงการ</label>
+                <select id="donorProject" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                  <option value="landscape">โครงการปรับภูมิทัศน์ คณะวิศวกรรมศาสตร์</option>
+                </select>
+              </div>
+              <div>
+                <label for="donorDate" class="block text-xs font-medium text-slate-700 mb-1">วันที่</label>
+                <input type="date" id="donorDate" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label for="donorAmount" class="block text-xs font-medium text-slate-700 mb-1">ยอดบริจาค (บาท)</label>
+                <input type="number" id="donorAmount" min="1" step="1" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="1000" />
+              </div>
+              <div>
+                <label for="donorNote" class="block text-xs font-medium text-slate-700 mb-1">หมายเหตุ</label>
+                <input type="text" id="donorNote" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="เช่น รุ่น วศ. 2540" />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" id="donorSubmitBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] transition">
+                บันทึกรายชื่อ
+              </button>
+            </div>
+          </form>
+
+          <div class="table-wrap rounded-xl border border-[#ead8d9]">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="bg-[#FDF2F2] border-b border-[#ead8d9] text-xs font-semibold text-[#8B1E24]">
+                  <th class="py-2.5 px-3">ชื่อผู้บริจาค</th>
+                  <th class="py-2.5 px-3">ประเภท</th>
+                  <th class="py-2.5 px-3">วันที่</th>
+                  <th class="py-2.5 px-3 text-right">ยอด (บาท)</th>
+                  <th class="py-2.5 px-3 text-right w-32">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="devDonorTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- แท็บ 2: แก้ไขรายละเอียดโครงการ -->
+        <div id="devTabProject" class="hidden space-y-4">
+          <form id="projectEditForm" class="space-y-4">
+            <div>
+              <label for="editProjectSelect" class="block text-xs font-medium text-slate-700 mb-1">โครงการที่แก้ไข</label>
+              <select id="editProjectSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                <option value="landscape">โครงการปรับภูมิทัศน์ คณะวิศวกรรมศาสตร์</option>
+              </select>
+            </div>
+            <div>
+              <label for="editProjectTitle" class="block text-xs font-medium text-slate-700 mb-1">ชื่อโครงการ</label>
+              <input type="text" id="editProjectTitle" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label for="editProjectDesc" class="block text-xs font-medium text-slate-700 mb-1">รายละเอียดโครงการ</label>
+              <textarea id="editProjectDesc" rows="5" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"></textarea>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419] transition">
+                บันทึกข้อมูลโครงการ
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- แท็บ 3: รหัสผ่านและรีเซ็ตข้อมูล -->
+        <div id="devTabSettings" class="hidden space-y-5">
+          <form id="passcodeForm" class="rounded-xl border border-slate-200 p-4 space-y-3">
+            <h4 class="text-sm font-bold text-slate-900">เปลี่ยนรหัสผ่านนักพัฒนา</h4>
+            <div>
+              <label for="newPasscodeInput" class="block text-xs font-medium text-slate-700 mb-1">รหัสผ่านใหม่</label>
+              <input type="text" id="newPasscodeInput" required minlength="3" class="w-full max-w-sm rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="เช่น KNE001" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#8B1E24] text-white hover:bg-[#6B1419]">
+              บันทึกรหัสผ่านใหม่
+            </button>
+          </form>
+
+          <div class="rounded-xl border border-red-200 bg-red-50/60 p-4 space-y-2">
+            <h4 class="text-sm font-bold text-red-900">รีเซ็ตข้อมูลตัวอย่าง</h4>
+            <p class="text-xs text-red-800">คืนค่ารายชื่อผู้บริจาค ข้อมูลโครงการ และรหัสผ่านเริ่มต้น (KNE001)</p>
+            <button type="button" id="resetSampleDataBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-red-700 text-white hover:bg-red-800">
+              รีเซ็ตข้อมูลทั้งหมด
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ข้อความแจ้งเตือน (Toast) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-2.5 rounded-xl bg-[#8B1E24] text-white text-sm font-medium shadow-lg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_DONORS_KEY = 'kmutnb_donor_records_v3';
+      const STORAGE_PROJECTS_KEY = 'kmutnb_donor_projects_v3';
+      const STORAGE_PASSCODE_KEY = 'kmutnb_dev_passcode_v2';
+      const DEFAULT_PASSCODE = 'KNE001';
+
+      const DEFAULT_PROJECTS = {
+        landscape: {
+          id: 'landscape',
+          title: 'โครงการปรับภูมิทัศน์ คณะวิศวกรรมศาสตร์',
+          description:
+            'ปรับปรุงพื้นที่สีเขียว ทางเดินเชื่อมอาคาร ลานอเนกประสงค์ และระบบไฟส่องสว่างภายในคณะวิศวกรรมศาสตร์ มจพ. เพื่อสร้างบรรยากาศการเรียนรู้ที่ปลอดภัย ร่มรื่น และเอื้อต่อการทำงานร่วมกันของนักศึกษา คณาจารย์ และศิษย์เก่า'
+        }
+      };
+
+      const SAMPLE_DONORS = [
+        {
+          id: 'd-1',
+          projectId: 'landscape',
+          name: 'บริษัท สยามเอ็นจิเนียริ่ง จำกัด',
+          category: 'องค์กร/บริษัท',
+          date: '2026-12-01',
+          note: 'บริจาคในนามองค์กร',
+          amount: 50000
+        },
+        {
+          id: 'd-2',
+          projectId: 'landscape',
+          name: 'นายเกรียงไกร วิศวกร',
+          category: 'ศิษย์เก่า',
+          date: '2026-11-24',
+          note: 'สนับสนุนปรับปรุงทางเดิน',
+          amount: 5000
+        },
+        {
+          id: 'd-3',
+          projectId: 'landscape',
+          name: 'นางสาวพิมพ์ชนก ใจดี',
+          category: 'บุคคลทั่วไป',
+          date: '2026-11-18',
+          note: 'สมทบทุนต้นไม้ร่มเงา',
+          amount: 2500
+        },
+        {
+          id: 'd-4',
+          projectId: 'landscape',
+          name: 'นายธนวัฒน์ รุ่น 38',
+          category: 'ศิษย์เก่า',
+          date: '2026-11-10',
+          note: 'ศิษย์เก่าภาควิชาเครื่องกล',
+          amount: 1000
+        }
+      ];
+
+      const state = {
+        activeProject: 'landscape',
+        activeCategory: 'ทั้งหมด',
+        searchQuery: '',
+        sortBy: 'amount_desc',
+        isDevUnlocked: false,
+        activeDevTab: 'donors',
+        projects: JSON.parse(JSON.stringify(DEFAULT_PROJECTS)),
+        donors: [...SAMPLE_DONORS]
+      };
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (_err) {
+          // ignore storage quota/privacy errors
+        }
+      }
+
+      function getPasscode() {
+        const saved = safeGetStorage(STORAGE_PASSCODE_KEY);
+        return saved && saved.trim() ? saved.trim() : DEFAULT_PASSCODE;
+      }
+
+      function loadState() {
+        const rawProjects = safeGetStorage(STORAGE_PROJECTS_KEY);
+        if (rawProjects) {
+          try {
+            const parsed = JSON.parse(rawProjects);
+            if (parsed && parsed.landscape) {
+              state.projects = { landscape: parsed.landscape };
+            }
+          } catch (_err) {
+            state.projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+          }
+        }
+
+        const rawDonors = safeGetStorage(STORAGE_DONORS_KEY);
+        if (rawDonors) {
+          try {
+            const parsed = JSON.parse(rawDonors);
+            if (Array.isArray(parsed)) {
+              state.donors = parsed
+                .filter((d) => d && d.projectId !== 'lab')
+                .map((d) => ({ ...d, projectId: 'landscape' }));
+            }
+          } catch (_err) {
+            state.donors = [...SAMPLE_DONORS];
+          }
+        }
+      }
+
+      function saveProjects() {
+        safeSetStorage(STORAGE_PROJECTS_KEY, JSON.stringify(state.projects));
+      }
+
+      function saveDonors() {
+        safeSetStorage(STORAGE_DONORS_KEY, JSON.stringify(state.donors));
+      }
+
+      function formatBaht(value) {
+        return Number(value || 0).toLocaleString('th-TH') + ' บาท';
+      }
+
+      function showToast(message) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.remove('hidden');
+        window.clearTimeout(window.__toastTimer);
+        window.__toastTimer = window.setTimeout(() => {
+          el.classList.add('hidden');
+        }, 2600);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function toggleDrawer(open) {
+        const backdrop = document.getElementById('drawerBackdrop');
+        const drawer = document.getElementById('sideDrawer');
+        if (!backdrop || !drawer) return;
+        if (open) {
+          backdrop.classList.remove('opacity-0', 'pointer-events-none');
+          backdrop.classList.add('opacity-100');
+          drawer.classList.remove('translate-x-full');
+        } else {
+          backdrop.classList.add('opacity-0', 'pointer-events-none');
+          backdrop.classList.remove('opacity-100');
+          drawer.classList.add('translate-x-full');
+        }
+      }
+
+      function getFilteredDonors() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const list = state.donors.filter((item) => {
+          if (state.activeCategory !== 'ทั้งหมด' && item.category !== state.activeCategory) return false;
+          if (q) {
+            const hay = `${item.name} ${item.note || ''} ${item.category}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (state.sortBy === 'amount_asc') return Number(a.amount) - Number(b.amount);
+          if (state.sortBy === 'date_desc') return String(b.date).localeCompare(String(a.date));
+          if (state.sortBy === 'name_asc') return String(a.name).localeCompare(String(b.name), 'th');
+          return Number(b.amount) - Number(a.amount);
+        });
+        return list;
+      }
+
+      function renderProjectTabs() {
+        document.querySelectorAll('.project-tab').forEach((btn) => {
+          const isActive = btn.dataset.projectTab === state.activeProject;
+          btn.className = isActive
+            ? 'project-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition border bg-[#8B1E24] text-white border-[#6B1419] shadow-sm'
+            : 'project-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition border bg-white text-slate-700 border-[#e5c7c9] hover:border-[#8B1E24]/50 hover:bg-[#FEF2F2]';
+        });
+
+        const proj = state.projects.landscape || DEFAULT_PROJECTS.landscape;
+        document.getElementById('projectTitle').textContent = proj.title;
+        document.getElementById('projectDescription').textContent = proj.description;
+      }
+
+      function renderCategoryFilters() {
+        document.querySelectorAll('.cat-btn').forEach((btn) => {
+          const isActive = btn.dataset.category === state.activeCategory;
+          btn.className = isActive
+            ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition bg-[#8B1E24] text-white border-[#6B1419] shadow-xs'
+            : 'cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition bg-white text-slate-700 border-[#e5c7c9] hover:border-[#8B1E24]/50 hover:bg-[#FEF2F2]';
+        });
+      }
+
+      function renderDevVisibility() {
+        const badge = document.getElementById('devStatusBadge');
+        const quickBtn = document.getElementById('quickOpenDevConsoleBtn');
+        const logoutBtn = document.getElementById('drawerLogoutDevBtn');
+
+        if (state.isDevUnlocked) {
+          badge.classList.remove('hidden');
+          badge.classList.add('inline-flex');
+          quickBtn.classList.remove('hidden');
+          logoutBtn.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+          badge.classList.remove('inline-flex');
+          quickBtn.classList.add('hidden');
+          logoutBtn.classList.add('hidden');
+        }
+      }
+
+      function renderDonors() {
+        const rows = getFilteredDonors();
+        const tbody = document.getElementById('donorTableBody');
+        const totalAmount = rows.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+        document.getElementById('totalAmountText').textContent = formatBaht(totalAmount);
+        document.getElementById('donorCountText').textContent = rows.length + ' ราย';
+
+        if (!rows.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" class="py-10 px-4 text-center text-slate-500 text-sm">
+                ไม่พบรายชื่อผู้บริจาคตามเงื่อนไขที่เลือก
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = rows
+          .map((item, idx) => `
+            <tr class="hover:bg-[#FDF8F8] transition">
+              <td class="py-3.5 px-4 text-slate-500 tabular-nums">${idx + 1}</td>
+              <td class="py-3.5 px-4 font-semibold text-slate-900">${escapeHtml(item.name)}</td>
+              <td class="py-3.5 px-4">
+                <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-[#FEF2F2] text-[#8B1E24] border border-[#e5c7c9]">
+                  ${escapeHtml(item.category)}
+                </span>
+              </td>
+              <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap tabular-nums">${escapeHtml(item.date || '-')}</td>
+              <td class="py-3.5 px-4 text-slate-600">${escapeHtml(item.note || '-')}</td>
+              <td class="py-3.5 px-4 text-right font-bold text-[#8B1E24] whitespace-nowrap tabular-nums">${Number(item.amount || 0).toLocaleString('th-TH')} บาท</td>
+            </tr>
+          `)
+          .join('');
+      }
+
+      function renderDevDonorTable() {
+        const tbody = document.getElementById('devDonorTableBody');
+        if (!tbody) return;
+        const list = state.donors;
+
+        if (!list.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">ยังไม่มีรายชื่อในโครงการนี้</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = list
+          .map((d) => `
+            <tr>
+              <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(d.name)}</td>
+              <td class="py-2.5 px-3 text-slate-600">${escapeHtml(d.category)}</td>
+              <td class="py-2.5 px-3 text-slate-600">${escapeHtml(d.date)}</td>
+              <td class="py-2.5 px-3 text-right font-semibold">${Number(d.amount || 0).toLocaleString('th-TH')}</td>
+              <td class="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">
+                <button type="button" data-edit-donor="${escapeHtml(d.id)}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200">แก้ไข</button>
+                <button type="button" data-delete-donor="${escapeHtml(d.id)}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#FEF2F2] text-[#8B1E24] hover:bg-[#fee2e2]">ลบ</button>
+              </td>
+            </tr>
+          `)
+          .join('');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function setDevTab(tab) {
+        state.activeDevTab = tab;
+        document.querySelectorAll('.dev-tab').forEach((btn) => {
+          const active = btn.dataset.devTab === tab;
+          btn.className = active
+            ? 'dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2 border-[#8B1E24] text-[#8B1E24]'
+            : 'dev-tab px-4 py-2 rounded-t-xl text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800';
+        });
+
+        document.getElementById('devTabDonors').classList.toggle('hidden', tab !== 'donors');
+        document.getElementById('devTabProject').classList.toggle('hidden', tab !== 'project');
+        document.getElementById('devTabSettings').classList.toggle('hidden', tab !== 'settings');
+
+        if (tab === 'donors') {
+          document.getElementById('donorProject').value = 'landscape';
+          renderDevDonorTable();
+        } else if (tab === 'project') {
+          syncProjectEditorForm();
+        }
+      }
+
+      function syncProjectEditorForm() {
+        const proj = state.projects.landscape || DEFAULT_PROJECTS.landscape;
+        document.getElementById('editProjectSelect').value = 'landscape';
+        document.getElementById('editProjectTitle').value = proj.title;
+        document.getElementById('editProjectDesc').value = proj.description;
+      }
+
+      function resetDonorForm() {
+        document.getElementById('donorEditId').value = '';
+        document.getElementById('donorFormTitle').textContent = 'เพิ่มผู้บริจาคใหม่';
+        document.getElementById('donorSubmitBtn').textContent = 'บันทึกรายชื่อ';
+        document.getElementById('cancelEditDonorBtn').classList.add('hidden');
+        document.getElementById('donorName').value = '';
+        document.getElementById('donorCategory').value = 'ศิษย์เก่า';
+        document.getElementById('donorProject').value = 'landscape';
+        document.getElementById('donorDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('donorAmount').value = '';
+        document.getElementById('donorNote').value = '';
+      }
+
+      function openDevConsole() {
+        if (!state.isDevUnlocked) {
+          document.getElementById('devLoginError').classList.add('hidden');
+          document.getElementById('devPasscodeInput').value = '';
+          openModal('devLoginModal');
+          window.setTimeout(() => document.getElementById('devPasscodeInput').focus(), 50);
+          return;
+        }
+        resetDonorForm();
+        syncProjectEditorForm();
+        setDevTab(state.activeDevTab);
+        openModal('devConsoleModal');
+      }
+
+      function exportCsv() {
+        const rows = getFilteredDonors();
+        const proj = state.projects.landscape || DEFAULT_PROJECTS.landscape;
+        const header = ['ลำดับ', 'โครงการ', 'ชื่อผู้บริจาค', 'ประเภท', 'วันที่', 'หมายเหตุ', 'ยอดบริจาค (บาท)'];
+        const lines = [header.join(',')];
+
+        rows.forEach((r, idx) => {
+          const vals = [
+            idx + 1,
+            proj.title,
+            r.name,
+            r.category,
+            r.date,
+            r.note || '',
+            Number(r.amount || 0)
+          ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
+          lines.push(vals.join(','));
+        });
+
+        const bom = '\uFEFF';
+        const blob = new Blob([bom + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'donors-landscape.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('ส่งออกไฟล์ CSV เรียบร้อยแล้ว');
+      }
+
+      function bindEvents() {
+        document.getElementById('brandHomeBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        document.getElementById('navHomeBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        document.getElementById('navAboutBtn').addEventListener('click', () => openModal('aboutModal'));
+
+        document.getElementById('openDrawerBtn').addEventListener('click', () => toggleDrawer(true));
+        document.getElementById('closeDrawerBtn').addEventListener('click', () => toggleDrawer(false));
+        document.getElementById('drawerBackdrop').addEventListener('click', () => toggleDrawer(false));
+
+        document.getElementById('drawerHomeBtn').addEventListener('click', () => {
+          toggleDrawer(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.getElementById('drawerAboutBtn').addEventListener('click', () => {
+          toggleDrawer(false);
+          openModal('aboutModal');
+        });
+        document.getElementById('drawerDevBtn').addEventListener('click', () => {
+          toggleDrawer(false);
+          openDevConsole();
+        });
+        document.getElementById('drawerLogoutDevBtn').addEventListener('click', () => {
+          state.isDevUnlocked = false;
+          toggleDrawer(false);
+          closeModal('devConsoleModal');
+          renderDevVisibility();
+          showToast('ออกจากโหมดนักพัฒนาแล้ว');
+        });
+
+        document.getElementById('quickOpenDevConsoleBtn').addEventListener('click', openDevConsole);
+        document.getElementById('consoleLogoutBtn').addEventListener('click', () => {
+          state.isDevUnlocked = false;
+          closeModal('devConsoleModal');
+          renderDevVisibility();
+          showToast('ออกจากโหมดนักพัฒนาแล้ว');
+        });
+
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+
+        document.querySelectorAll('.project-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeProject = btn.dataset.projectTab;
+            renderProjectTabs();
+            renderDonors();
+          });
+        });
+
+        document.querySelectorAll('.cat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.dataset.category;
+            renderCategoryFilters();
+            renderDonors();
+          });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderDonors();
+        });
+        document.getElementById('searchBtn').addEventListener('click', renderDonors);
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+          state.sortBy = e.target.value;
+          renderDonors();
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+
+        document.getElementById('devLoginForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entered = document.getElementById('devPasscodeInput').value.trim().toUpperCase();
+          const expected = getPasscode().trim().toUpperCase();
+
+          if (entered === expected) {
+            state.isDevUnlocked = true;
+            document.getElementById('devLoginError').classList.add('hidden');
+            closeModal('devLoginModal');
+            renderDevVisibility();
+            showToast('เข้าสู่โหมดนักพัฒนาสำเร็จ');
+            openDevConsole();
+          } else {
+            document.getElementById('devLoginError').classList.remove('hidden');
+          }
+        });
+
+        document.querySelectorAll('.dev-tab').forEach((btn) => {
+          btn.addEventListener('click', () => setDevTab(btn.dataset.devTab));
+        });
+
+        document.getElementById('cancelEditDonorBtn').addEventListener('click', resetDonorForm);
+
+        document.getElementById('donorForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('donorEditId').value;
+          const record = {
+            id: editId || 'd-' + Date.now(),
+            projectId: 'landscape',
+            name: document.getElementById('donorName').value.trim(),
+            category: document.getElementById('donorCategory').value,
+            date: document.getElementById('donorDate').value,
+            amount: Math.max(0, Number(document.getElementById('donorAmount').value || 0)),
+            note: document.getElementById('donorNote').value.trim()
+          };
+
+          if (!record.name) return;
+
+          if (editId) {
+            state.donors = state.donors.map((d) => (d.id === editId ? record : d));
+            showToast('แก้ไขข้อมูลผู้บริจาคแล้ว');
+          } else {
+            state.donors.unshift(record);
+            showToast('เพิ่มผู้บริจาคใหม่แล้ว');
+          }
+
+          saveDonors();
+          resetDonorForm();
+          renderDevDonorTable();
+          renderDonors();
+        });
+
+        document.getElementById('devDonorTableBody').addEventListener('click', (e) => {
+          const editBtn = e.target.closest('[data-edit-donor]');
+          if (editBtn) {
+            const target = state.donors.find((d) => d.id === editBtn.dataset.editDonor);
+            if (!target) return;
+            document.getElementById('donorEditId').value = target.id;
+            document.getElementById('donorFormTitle').textContent = 'แก้ไขข้อมูลผู้บริจาค';
+            document.getElementById('donorSubmitBtn').textContent = 'อัปเดตข้อมูล';
+            document.getElementById('cancelEditDonorBtn').classList.remove('hidden');
+            document.getElementById('donorName').value = target.name;
+            document.getElementById('donorCategory').value = target.category;
+            document.getElementById('donorProject').value = 'landscape';
+            document.getElementById('donorDate').value = target.date;
+            document.getElementById('donorAmount').value = target.amount;
+            document.getElementById('donorNote').value = target.note || '';
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-donor]');
+          if (delBtn) {
+            const id = delBtn.dataset.deleteDonor;
+            state.donors = state.donors.filter((d) => d.id !== id);
+            saveDonors();
+            renderDevDonorTable();
+            renderDonors();
+            showToast('ลบรายชื่อผู้บริจาคแล้ว');
+          }
+        });
+
+        document.getElementById('editProjectSelect').addEventListener('change', syncProjectEditorForm);
+        document.getElementById('projectEditForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.projects.landscape = {
+            id: 'landscape',
+            title: document.getElementById('editProjectTitle').value.trim(),
+            description: document.getElementById('editProjectDesc').value.trim()
+          };
+          saveProjects();
+          renderProjectTabs();
+          showToast('บันทึกข้อมูลโครงการแล้ว');
+        });
+
+        document.getElementById('passcodeForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nextPass = document.getElementById('newPasscodeInput').value.trim();
+          if (!nextPass) return;
+          safeSetStorage(STORAGE_PASSCODE_KEY, nextPass);
+          document.getElementById('newPasscodeInput').value = '';
+          showToast('อัปเดตรหัสผ่านนักพัฒนาแล้ว');
+        });
+
+        document.getElementById('resetSampleDataBtn').addEventListener('click', () => {
+          state.projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+          state.donors = [...SAMPLE_DONORS];
+          safeSetStorage(STORAGE_PASSCODE_KEY, DEFAULT_PASSCODE);
+          saveProjects();
+          saveDonors();
+          renderProjectTabs();
+          renderDonors();
+          renderDevDonorTable();
+          syncProjectEditorForm();
+          showToast('รีเซ็ตข้อมูลและรหัสผ่าน KNE001 เรียบร้อยแล้ว');
+        });
+      }
+
+      loadState();
+      bindEvents();
+      renderProjectTabs();
+      renderCategoryFilters();
+      renderDevVisibility();
+      renderDonors();
+    })();
+  </script>
+</body>
+</html>
