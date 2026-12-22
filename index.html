@@ -212,7 +212,7 @@
   <footer class="border-t border-[#e7d9da] bg-white mt-6">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ. — ข้อมูลผู้บริจาค</div>
-      <div>ซิงก์ข้อมูลด้วย Firebase Realtime Database และยืนยันสิทธิ์ผู้ดูแลด้วย Authentication</div>
+      <div>ซิงก์ข้อมูลด้วย Firebase Realtime Database</div>
     </div>
   </footer>
 
@@ -236,7 +236,7 @@
     <div class="p-4 space-y-2 flex-1">
       <button type="button" id="drawerHomeBtn" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-800 hover:bg-[#FEF2F2] hover:text-[#8B1E24] transition">หน้าหลัก</button>
       <button type="button" id="drawerAboutBtn" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-800 hover:bg-[#FEF2F2] hover:text-[#8B1E24] transition">เกี่ยวกับเรา</button>
-      <button type="button" id="drawerDevBtn" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#8B1E24] bg-[#FBF6E9] hover:bg-[#f5ebd2] border border-[#e3d2b0] transition">นักพัฒนา (ล็อกอินแอดมิน)</button>
+      <button type="button" id="drawerDevBtn" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#8B1E24] bg-[#FBF6E9] hover:bg-[#f5ebd2] border border-[#e3d2b0] transition">นักพัฒนา</button>
       <button type="button" id="drawerLogoutDevBtn" class="hidden w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 transition">ออกจากโหมดนักพัฒนา</button>
     </div>
 
@@ -271,6 +271,7 @@
     </div>
   </div>
 
+  <!-- Dev Login Modal (Passcode KNE001) -->
   <div id="devLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full border border-[#e7d9da] shadow-xl overflow-hidden">
       <div class="px-6 py-4 border-b border-[#e7d9da] flex items-center justify-between">
@@ -279,17 +280,12 @@
       </div>
       <form id="devLoginForm" class="p-6 space-y-4">
         <div>
-          <label for="devEmailInput" class="block text-sm font-medium text-slate-700 mb-1.5">อีเมลผู้ดูแลระบบ</label>
-          <input type="email" id="devEmailInput" autocomplete="username" placeholder="admin@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24]" required />
-        </div>
-        <div>
-          <label for="devPasscodeInput" class="block text-sm font-medium text-slate-700 mb-1.5">รหัสผ่าน</label>
-          <input type="password" id="devPasscodeInput" autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24]" required />
-          <p class="text-xs text-slate-500 mt-1.5">ใช้บัญชีที่สร้างใน Firebase Authentication → Email/Password</p>
+          <label for="devPasscodeInput" class="block text-sm font-medium text-slate-700 mb-1.5">รหัสนักพัฒนา</label>
+          <input type="password" id="devPasscodeInput" autocomplete="off" placeholder="กรอกรหัส KNE001" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#8B1E24]/20 focus:border-[#8B1E24]" required />
         </div>
 
         <p id="devLoginError" class="hidden text-xs text-red-700 font-medium bg-red-50 border border-red-200 rounded-lg px-3 py-2">
-          อีเมลหรือรหัสผ่านไม่ถูกต้อง
+          รหัสนักพัฒนาไม่ถูกต้อง
         </p>
 
         <div class="flex items-center justify-end gap-2 pt-2">
@@ -448,8 +444,10 @@
     (function () {
       'use strict';
 
+      var DEV_PASSCODE = 'KNE001';
       var STORAGE_DONORS_KEY = 'kmutnb_donor_records_v4';
       var STORAGE_PROJECTS_KEY = 'kmutnb_donor_projects_v4';
+      var STORAGE_DEV_KEY = 'kmutnb_dev_unlocked_v4';
 
       var DEFAULT_PROJECTS = {
         landscape: {
@@ -483,6 +481,7 @@
         safeSetStorage(STORAGE_DONORS_KEY, JSON.stringify(state.donors));
       }
       function loadCache() {
+        state.isDevUnlocked = safeGetStorage(STORAGE_DEV_KEY) === '1';
         var rawProj = safeGetStorage(STORAGE_PROJECTS_KEY);
         if (rawProj) {
           try {
@@ -600,7 +599,7 @@
           badge.classList.remove('inline-flex');
           quickBtn.classList.add('hidden');
           logoutBtn.classList.add('hidden');
-          if (drawerDevBtn) drawerDevBtn.textContent = 'นักพัฒนา (ล็อกอินแอดมิน)';
+          if (drawerDevBtn) drawerDevBtn.textContent = 'นักพัฒนา';
         }
       }
       function renderDonors() {
@@ -691,6 +690,13 @@
         syncProjectEditorForm();
         setDevTab(state.activeDevTab);
         openModal('devConsoleModal');
+      }
+      function logoutDev() {
+        state.isDevUnlocked = false;
+        safeSetStorage(STORAGE_DEV_KEY, '0');
+        renderDevVisibility();
+        closeModal('devConsoleModal');
+        showToast('ออกจากโหมดนักพัฒนาแล้ว');
       }
 
       function detectDelimiter(line) {
@@ -808,9 +814,7 @@
         onSaveDonor: null,
         onDeleteDonor: null,
         onBulkImport: null,
-        onSaveProject: null,
-        onLogin: null,
-        onLogout: null
+        onSaveProject: null
       };
 
       function bindEvents() {
@@ -823,14 +827,9 @@
         document.getElementById('drawerHomeBtn').addEventListener('click', function () { toggleDrawer(false); window.scrollTo({ top: 0, behavior: 'smooth' }); });
         document.getElementById('drawerAboutBtn').addEventListener('click', function () { toggleDrawer(false); openModal('aboutModal'); });
         document.getElementById('drawerDevBtn').addEventListener('click', function () { toggleDrawer(false); openDevConsole(); });
-        document.getElementById('drawerLogoutDevBtn').addEventListener('click', function () {
-          toggleDrawer(false);
-          if (window.__APP_BRIDGE__.onLogout) window.__APP_BRIDGE__.onLogout();
-        });
+        document.getElementById('drawerLogoutDevBtn').addEventListener('click', function () { toggleDrawer(false); logoutDev(); });
         document.getElementById('quickOpenDevConsoleBtn').addEventListener('click', openDevConsole);
-        document.getElementById('consoleLogoutBtn').addEventListener('click', function () {
-          if (window.__APP_BRIDGE__.onLogout) window.__APP_BRIDGE__.onLogout();
-        });
+        document.getElementById('consoleLogoutBtn').addEventListener('click', logoutDev);
 
         var closers = document.querySelectorAll('[data-close-modal]');
         for (var i = 0; i < closers.length; i++) {
@@ -873,9 +872,19 @@
 
         document.getElementById('devLoginForm').addEventListener('submit', function (e) {
           e.preventDefault();
-          var email = document.getElementById('devEmailInput').value.trim();
-          var pass = document.getElementById('devPasscodeInput').value;
-          if (window.__APP_BRIDGE__.onLogin) window.__APP_BRIDGE__.onLogin(email, pass);
+          var code = document.getElementById('devPasscodeInput').value.trim();
+          var errEl = document.getElementById('devLoginError');
+          if (code === DEV_PASSCODE) {
+            state.isDevUnlocked = true;
+            safeSetStorage(STORAGE_DEV_KEY, '1');
+            errEl.classList.add('hidden');
+            closeModal('devLoginModal');
+            renderDevVisibility();
+            showToast('เข้าสู่โหมดนักพัฒนาสำเร็จ');
+            openDevConsole();
+          } else {
+            errEl.classList.remove('hidden');
+          }
         });
 
         var devTabs = document.querySelectorAll('.dev-tab');
@@ -950,9 +959,6 @@
     import {
       getDatabase, ref, set, remove, onValue
     } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js';
-    import {
-      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence
-    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
 
     const firebaseConfig = {
       apiKey: "AIzaSyDZ9B2gBuvwzgPaARYzBmYAYeNfAW3y4aI",
@@ -967,27 +973,7 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    const auth = getAuth(app);
     const bridge = window.__APP_BRIDGE__;
-
-    setPersistence(auth, browserLocalPersistence).catch((e) => console.warn(e));
-
-    function mapAuthError(err) {
-      const code = (err && err.code) || '';
-      if (code === 'auth/invalid-credential' || code === 'auth/user-not-found' || code === 'auth/wrong-password') {
-        return 'อีเมลหรือรหัสผ่านไม่ถูกต้อง (ตรวจว่าสร้างบัญชีใน Firebase Auth → Users แล้วหรือยัง)';
-      }
-      if (code === 'auth/invalid-email') return 'รูปแบบอีเมลไม่ถูกต้อง';
-      if (code === 'auth/operation-not-allowed') return 'ยังไม่ได้เปิดใช้งาน Email/Password ใน Firebase Authentication';
-      if (code === 'auth/too-many-requests') return 'ลองผิดหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่';
-      if (code === 'auth/network-request-failed') return 'เชื่อมต่อเครือข่ายไม่ได้ (ตรวจ AdBlock / VPN / ไฟร์วอลล์)';
-      return 'เข้าสู่ระบบไม่สำเร็จ (' + (code || 'unknown') + ')';
-    }
-
-    onAuthStateChanged(auth, (user) => {
-      bridge.state.isDevUnlocked = Boolean(user);
-      bridge.renderDevVisibility();
-    });
 
     onValue(ref(db, 'projects/landscape'), (snap) => {
       const data = snap.val();
@@ -1031,29 +1017,6 @@
       bridge.setSyncBadge('ใช้แคชในเครื่อง', 'err');
     });
 
-    bridge.onLogin = async (email, password) => {
-      const errEl = document.getElementById('devLoginError');
-      const cleanEmail = String(email || '').trim().toLowerCase();
-      const cleanPass = String(password || '');
-      try {
-        await signInWithEmailAndPassword(auth, cleanEmail, cleanPass);
-        errEl.classList.add('hidden');
-        bridge.closeModal('devLoginModal');
-        bridge.showToast('เข้าสู่ระบบแอดมินสำเร็จ');
-        bridge.openDevConsole();
-      } catch (err) {
-        console.error('Auth login error:', err);
-        errEl.textContent = mapAuthError(err);
-        errEl.classList.remove('hidden');
-      }
-    };
-
-    bridge.onLogout = async () => {
-      await signOut(auth);
-      bridge.closeModal('devConsoleModal');
-      bridge.showToast('ออกจากโหมดนักพัฒนาแล้ว');
-    };
-
     bridge.onSaveDonor = async (record) => {
       try {
         await set(ref(db, 'donors/' + record.id), {
@@ -1068,7 +1031,7 @@
         bridge.showToast('บันทึกลง Realtime DB แล้ว');
       } catch (err) {
         console.error(err);
-        bridge.showToast('บันทึกไม่สำเร็จ (ตรวจสิทธิ์ Auth/Rules)');
+        bridge.showToast('บันทึกไม่สำเร็จ (ตรวจ Realtime DB Rules)');
       }
     };
 
@@ -1078,7 +1041,7 @@
         bridge.showToast('ลบข้อมูลจาก Realtime DB แล้ว');
       } catch (err) {
         console.error(err);
-        bridge.showToast('ลบไม่สำเร็จ (ตรวจสิทธิ์ Auth/Rules)');
+        bridge.showToast('ลบไม่สำเร็จ (ตรวจ Realtime DB Rules)');
       }
     };
 
@@ -1100,7 +1063,7 @@
         bridge.showToast('นำเข้าลง Realtime DB สำเร็จ ' + validRows.length + ' ราย');
       } catch (err) {
         console.error(err);
-        bridge.showToast('นำเข้าไม่สำเร็จ (ตรวจสิทธิ์ Auth/Rules)');
+        bridge.showToast('นำเข้าไม่สำเร็จ (ตรวจ Realtime DB Rules)');
       }
     };
 
@@ -1110,7 +1073,7 @@
         bridge.showToast('บันทึกข้อมูลโครงการลง Realtime DB แล้ว');
       } catch (err) {
         console.error(err);
-        bridge.showToast('บันทึกไม่สำเร็จ (ตรวจสิทธิ์ Auth/Rules)');
+        bridge.showToast('บันทึกไม่สำเร็จ (ตรวจ Realtime DB Rules)');
       }
     };
   </script>
