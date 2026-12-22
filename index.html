@@ -44,7 +44,6 @@
 </head>
 <body class="min-h-screen flex flex-col text-slate-900">
 
-  <!-- แถบข้อมูลสถาบันด้านบนสุด -->
   <div class="bg-[#8B1E24] text-red-50 text-xs border-b border-[#6B1419]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3 truncate">
@@ -58,7 +57,6 @@
     </div>
   </div>
 
-  <!-- ส่วนหัวเว็บไซต์ (Header) -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e7d9da] shadow-[0_4px_20px_-14px_rgba(139,30,36,0.22)]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <button type="button" id="brandHomeBtn" class="flex items-center gap-3 text-left group focus:outline-none min-w-0">
@@ -96,7 +94,6 @@
     </div>
   </header>
 
-  <!-- เนื้อหาหลัก -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
     <section class="card-elevated rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="โครงการที่เปิดรับบริจาค">
@@ -107,7 +104,7 @@
 
       <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
         <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
-          กำลังเชื่อมต่อ Firebase...
+          กำลังเชื่อมต่อ Realtime DB...
         </span>
         <span id="devStatusBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FBF6E9] text-[#8B1E24] border border-[#e3d2b0]">
           <span class="w-2 h-2 rounded-full bg-[#8B1E24]"></span>
@@ -161,7 +158,7 @@
         <div>
           <h2 class="text-xl font-bold text-[#8B1E24]">รายชื่อผู้บริจาค</h2>
           <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-            ซิงก์ข้อมูลผ่าน Firebase Firestore ทุกเครื่องเห็นข้อมูลเดียวกัน
+            ซิงก์ข้อมูลผ่าน Firebase Realtime Database ทุกเครื่องเห็นข้อมูลเดียวกัน
           </p>
         </div>
 
@@ -215,11 +212,10 @@
   <footer class="border-t border-[#e7d9da] bg-white mt-6">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>สมาคมศิษย์เก่า วิศวกรรมศาสตร์ มจพ. — ข้อมูลผู้บริจาค</div>
-      <div>ซิงก์ข้อมูลด้วย Firebase Firestore และยืนยันสิทธิ์ผู้ดูแลด้วย Authentication</div>
+      <div>ซิงก์ข้อมูลด้วย Firebase Realtime Database และยืนยันสิทธิ์ผู้ดูแลด้วย Authentication</div>
     </div>
   </footer>
 
-  <!-- Drawer -->
   <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-slate-900/45 opacity-0 pointer-events-none transition-opacity duration-200"></div>
   <aside id="sideDrawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[88vw] bg-white shadow-2xl border-l border-[#e7d9da] translate-x-full transition-transform duration-200 flex flex-col">
     <div class="p-4 border-b border-[#6B1419] flex items-center justify-between gap-3 bg-[#8B1E24] text-white">
@@ -249,7 +245,6 @@
     </div>
   </aside>
 
-  <!-- About Modal -->
   <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full border border-[#e7d9da] shadow-xl overflow-hidden">
       <div class="px-6 py-4 border-b border-[#6B1419] flex items-center justify-between bg-[#8B1E24] text-white">
@@ -276,7 +271,6 @@
     </div>
   </div>
 
-  <!-- Dev Login Modal (Firebase Email/Password) -->
   <div id="devLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full border border-[#e7d9da] shadow-xl overflow-hidden">
       <div class="px-6 py-4 border-b border-[#e7d9da] flex items-center justify-between">
@@ -306,13 +300,12 @@
     </div>
   </div>
 
-  <!-- Dev Console Modal -->
   <div id="devConsoleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] border border-[#e7d9da] shadow-2xl flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-[#e7d9da] flex flex-wrap items-center justify-between gap-3 bg-[#FCF9F9]">
         <div>
           <h3 class="text-lg font-bold text-[#8B1E24]">คอนโซลนักพัฒนา</h3>
-          <p class="text-xs text-slate-500">เพิ่ม/แก้ไข/ลบรายชื่อ นำเข้าแบบกลุ่ม ส่งออก CSV และแก้ไขรายละเอียดโครงการ (บันทึกลง Firestore ทันที)</p>
+          <p class="text-xs text-slate-500">เพิ่ม/แก้ไข/ลบรายชื่อ นำเข้าแบบกลุ่ม ส่งออก CSV และแก้ไขรายละเอียดโครงการ (บันทึกลง Realtime DB ทันที)</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" id="exportCsvBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FBF6E9] text-[#8B1E24] hover:bg-[#f5ebd2] border border-[#e3d2b0] transition inline-flex items-center gap-1.5">
@@ -700,7 +693,6 @@
         openModal('devConsoleModal');
       }
 
-      // Bulk helpers
       function detectDelimiter(line) {
         if (line.indexOf('\t') !== -1) return '\t';
         if (line.indexOf('|') !== -1) return '|';
@@ -798,7 +790,6 @@
         showToast('ส่งออกไฟล์ CSV เรียบร้อยแล้ว');
       }
 
-      // Bridge hooks filled by Firebase module
       window.__APP_BRIDGE__ = {
         state: state,
         renderProject: renderProject,
@@ -957,15 +948,16 @@
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
     import {
-      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, writeBatch
-    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+      getDatabase, ref, set, remove, onValue
+    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js';
     import {
-      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence
     } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
 
     const firebaseConfig = {
       apiKey: "AIzaSyDZ9B2gBuvwzgPaARYzBmYAYeNfAW3y4aI",
       authDomain: "landscape-eng.firebaseapp.com",
+      databaseURL: "https://landscape-eng-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "landscape-eng",
       storageBucket: "landscape-eng.firebasestorage.app",
       messagingSenderId: "625652203198",
@@ -974,18 +966,32 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const db = getDatabase(app);
     const auth = getAuth(app);
     const bridge = window.__APP_BRIDGE__;
+
+    setPersistence(auth, browserLocalPersistence).catch((e) => console.warn(e));
+
+    function mapAuthError(err) {
+      const code = (err && err.code) || '';
+      if (code === 'auth/invalid-credential' || code === 'auth/user-not-found' || code === 'auth/wrong-password') {
+        return 'อีเมลหรือรหัสผ่านไม่ถูกต้อง (ตรวจว่าสร้างบัญชีใน Firebase Auth → Users แล้วหรือยัง)';
+      }
+      if (code === 'auth/invalid-email') return 'รูปแบบอีเมลไม่ถูกต้อง';
+      if (code === 'auth/operation-not-allowed') return 'ยังไม่ได้เปิดใช้งาน Email/Password ใน Firebase Authentication';
+      if (code === 'auth/too-many-requests') return 'ลองผิดหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่';
+      if (code === 'auth/network-request-failed') return 'เชื่อมต่อเครือข่ายไม่ได้ (ตรวจ AdBlock / VPN / ไฟร์วอลล์)';
+      return 'เข้าสู่ระบบไม่สำเร็จ (' + (code || 'unknown') + ')';
+    }
 
     onAuthStateChanged(auth, (user) => {
       bridge.state.isDevUnlocked = Boolean(user);
       bridge.renderDevVisibility();
     });
 
-    onSnapshot(doc(db, 'projects', 'landscape'), (snap) => {
-      if (snap.exists()) {
-        const data = snap.data();
+    onValue(ref(db, 'projects/landscape'), (snap) => {
+      const data = snap.val();
+      if (data) {
         bridge.state.projects.landscape = {
           id: 'landscape',
           title: data.title || bridge.state.projects.landscape.title,
@@ -995,45 +1001,49 @@
         bridge.renderProject();
         bridge.syncProjectEditorForm();
       }
-      bridge.setSyncBadge('ซิงก์ Firebase แล้ว', 'ok');
+      bridge.setSyncBadge('ซิงก์ Realtime DB แล้ว', 'ok');
     }, (err) => {
-      console.error(err);
+      console.error('RTDB projects error:', err);
       bridge.setSyncBadge('ใช้แคชในเครื่อง', 'err');
     });
 
-    onSnapshot(collection(db, 'donors'), (snap) => {
-      const list = [];
-      snap.forEach((d) => {
-        const v = d.data();
-        list.push({
-          id: d.id,
+    onValue(ref(db, 'donors'), (snap) => {
+      const raw = snap.val() || {};
+      const list = Object.keys(raw).map((id) => {
+        const v = raw[id] || {};
+        return {
+          id,
           projectId: 'landscape',
           name: v.name || '',
           category: v.category || 'บุคคลทั่วไป',
           date: v.date || '',
           amount: Number(v.amount || 0),
           note: v.note || ''
-        });
+        };
       });
       bridge.state.donors = list;
       bridge.saveDonorsCache();
       bridge.renderDonors();
       bridge.renderDevDonorTable();
-      bridge.setSyncBadge('ซิงก์ Firebase แล้ว', 'ok');
+      bridge.setSyncBadge('ซิงก์ Realtime DB แล้ว', 'ok');
     }, (err) => {
-      console.error(err);
+      console.error('RTDB donors error:', err);
       bridge.setSyncBadge('ใช้แคชในเครื่อง', 'err');
     });
 
     bridge.onLogin = async (email, password) => {
       const errEl = document.getElementById('devLoginError');
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      const cleanPass = String(password || '');
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        await signInWithEmailAndPassword(auth, cleanEmail, cleanPass);
         errEl.classList.add('hidden');
         bridge.closeModal('devLoginModal');
         bridge.showToast('เข้าสู่ระบบแอดมินสำเร็จ');
         bridge.openDevConsole();
-      } catch (_e) {
+      } catch (err) {
+        console.error('Auth login error:', err);
+        errEl.textContent = mapAuthError(err);
         errEl.classList.remove('hidden');
       }
     };
@@ -1046,7 +1056,7 @@
 
     bridge.onSaveDonor = async (record) => {
       try {
-        await setDoc(doc(db, 'donors', record.id), {
+        await set(ref(db, 'donors/' + record.id), {
           projectId: 'landscape',
           name: record.name,
           category: record.category,
@@ -1055,50 +1065,52 @@
           note: record.note || ''
         });
         bridge.resetDonorForm();
-        bridge.showToast('บันทึกลง Firebase แล้ว');
-      } catch (_e) {
-        bridge.showToast('บันทึกไม่สำเร็จ (ต้องล็อกอินแอดมิน)');
+        bridge.showToast('บันทึกลง Realtime DB แล้ว');
+      } catch (err) {
+        console.error(err);
+        bridge.showToast('บันทึกไม่สำเร็จ (ตรวจสิทธิ์ Auth/Rules)');
       }
     };
 
     bridge.onDeleteDonor = async (id) => {
       try {
-        await deleteDoc(doc(db, 'donors', id));
-        bridge.showToast('ลบข้อมูลจาก Firebase แล้ว');
-      } catch (_e) {
-        bridge.showToast('ลบไม่สำเร็จ (ต้องล็อกอินแอดมิน)');
+        await remove(ref(db, 'donors/' + id));
+        bridge.showToast('ลบข้อมูลจาก Realtime DB แล้ว');
+      } catch (err) {
+        console.error(err);
+        bridge.showToast('ลบไม่สำเร็จ (ตรวจสิทธิ์ Auth/Rules)');
       }
     };
 
     bridge.onBulkImport = async (validRows) => {
       try {
-        const batch = writeBatch(db);
-        validRows.forEach((r, idx) => {
-          const id = 'd-bulk-' + Date.now() + '-' + idx;
-          batch.set(doc(db, 'donors', id), {
+        const ts = Date.now();
+        await Promise.all(validRows.map((r, idx) =>
+          set(ref(db, 'donors/d-bulk-' + ts + '-' + idx), {
             projectId: 'landscape',
             name: r.name,
             category: r.category,
             date: r.date,
             amount: Number(r.amount || 0),
             note: r.note || ''
-          });
-        });
-        await batch.commit();
+          })
+        ));
         document.getElementById('bulkInputTextarea').value = '';
         bridge.renderBulkPreview();
-        bridge.showToast('นำเข้าลง Firebase สำเร็จ ' + validRows.length + ' ราย');
-      } catch (_e) {
-        bridge.showToast('นำเข้าไม่สำเร็จ (ต้องล็อกอินแอดมิน)');
+        bridge.showToast('นำเข้าลง Realtime DB สำเร็จ ' + validRows.length + ' ราย');
+      } catch (err) {
+        console.error(err);
+        bridge.showToast('นำเข้าไม่สำเร็จ (ตรวจสิทธิ์ Auth/Rules)');
       }
     };
 
     bridge.onSaveProject = async (proj) => {
       try {
-        await setDoc(doc(db, 'projects', 'landscape'), proj);
-        bridge.showToast('บันทึกข้อมูลโครงการลง Firebase แล้ว');
-      } catch (_e) {
-        bridge.showToast('บันทึกไม่สำเร็จ (ต้องล็อกอินแอดมิน)');
+        await set(ref(db, 'projects/landscape'), proj);
+        bridge.showToast('บันทึกข้อมูลโครงการลง Realtime DB แล้ว');
+      } catch (err) {
+        console.error(err);
+        bridge.showToast('บันทึกไม่สำเร็จ (ตรวจสิทธิ์ Auth/Rules)');
       }
     };
   </script>
